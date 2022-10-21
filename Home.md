@@ -1,11 +1,16 @@
 # dynamics-w90: Time-dependent dynamics and band properties from Wannier functions #
 
-The `dynamics-w90` package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
+![hhg_bands](https://user-images.githubusercontent.com/53534090/197132049-ea86a7d0-4ad0-4804-bf7b-d8f4dbd23d6c.svg)
+
+The *dynamics-w90* package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
 
 The programs are written in modern Fortran, while interface and plotting scripts are written in python.
 
+## Features ##
+
 ### Current features ###
 * Simulation time-dependent dynamics in the presence of electric fields, implementing the gauge-invariant formulation from [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 
+* Simple manipulation of Wannier Hamiltonians: including atomic spin-orbit coupling, compression of the hoppings
 * Calculation of band properties including orbital weights, spin texture, Berry curvature and orbital angular momentum (OAM). We implemented the modern theory of OAM to include all non-local contributions.
 * Calculation of the quantum metric.
 * Slab construction from the bulk Wannier Hamiltonian to study surfaces.
@@ -16,11 +21,8 @@ The programs are written in modern Fortran, while interface and plotting scripts
 * Electron-phonon scattering dynamics within the Boltzmann equation approach.
 * Implementation of the generalized Kadanoff-Baym ansatz.
 
-# Formalism #
+See the [[Programs]] section for more details on the available programs and how to run them.
 
-$$ |\psi_{\mathbf{k}\alpha}\rangle = \frac{1}{\sqrt{N}} \sum_\mathrm{R}\sum_j e^{i \mathbf{k}\cdot\mathbf{R}} C_{j\alpha}(\mathbf{k}) |j\mathbf{R}\rangle$$
+## Description ##
 
-# Functionalities #
-
-Check out the [[Programs]] 
-![hhg_bands](https://user-images.githubusercontent.com/53534090/197132049-ea86a7d0-4ad0-4804-bf7b-d8f4dbd23d6c.svg)
+The *dynamics-w90* package builds on the [Wannier90](http://www.wannier.org) code for obtaining projective or maximally localized Wannier functions. The [[Formalism]] section describes the methodology in more detail.

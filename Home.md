@@ -7,3 +7,4 @@ $$ |\psi_{\mathbf{k}\alpha}\rangle = \frac{1}{\sqrt{N}} \sum_\mathrm{R}\sum_j e^
 # Functionalities #
 
 Check out the [[Programs]] 
+![hhg_bands](https://user-images.githubusercontent.com/53534090/197132049-ea86a7d0-4ad0-4804-bf7b-d8f4dbd23d6c.svg)

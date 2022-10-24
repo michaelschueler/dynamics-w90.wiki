@@ -142,7 +142,9 @@ Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling 
 ### Description ###
 
 Atomic SOC is incorporated by adding an on-site term to the Wannier Hamiltonian 
-$H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$. $\tilde H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$
+$H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$. 
+
+$$\tilde H_{m\mathbf{R},m^\prime\mathbf{R}^\prime} = H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$$
 
 Here, we assume that the orbitals $m$ of the original Hamiltonian are grouped into $n_g$ groups that are represented
 by the same orbital angular momentum operator $\mathbf{L}^{(i)}$. Typically this corresponds to a including

@@ -144,11 +144,11 @@ Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling 
 Atomic SOC is incorporated by adding an on-site term to the Wannier Hamiltonian 
 $H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$.
 
-$$H^\mathrm{SOC}_{m\sigma\mathbf{R},m^\prime\sigma^\prime\mathbf{R}^\prime} = H_{m\mathbf{R},m^\prime\mathbf{R}^\prime} \delta_{\sigma \sigma^\prime} + \delta_{\mathbf{R},\mathbf{R}^\prime} \sum^{n_g}_{i=1} \lambda_i \langle m \sigma | \mathbf{L}^{(i)}\cdot \mathbf{S} | m^\prime \sigma^\prime \rangle .$$
+$$ H_{m\mathbf{R},m^\prime\mathbf{R}^\prime} = H_{m\mathbf{R},m^\prime\mathbf{R}^\prime} \delta_{\sigma \sigma^\prime} + \delta_{\mathbf{R},\mathbf{R}^\prime} \sum^{n_g}_{i=1} \lambda_i \langle m \sigma | \mathbf{L}^{(i)}\cdot \mathbf{S} | m^\prime \sigma^\prime \rangle .$$
 
 
 Here, we assume that the orbitals $m$ of the original Hamiltonian are grouped into $n_g$ groups that are represented
-by the same orbital angular momentum operator $\mathbf{L}^{(i)$. Typically this corresponds to a including
+by the same orbital angular momentum operator $\mathbf{L}^{(i)}$. Typically this corresponds to a including
 all 3 p, 5 d, ... orbitals per atom in the Wannier basis.
 
 The program reads the original Wannier Hamiltonian, a file containg the orbital angular momentum operators
@@ -174,8 +174,8 @@ name list tags and variables are read:
             Hamiltonian is given in Wannier90 format. If not provided,
             the Wannier centers are not read and the output Hamiltonian will not
             contain the Wannier centers.
-* `file_lam` : File name for reading the SOC parameters \(\lambda_i\) from plain text format.
-* `file_soc` : File name for reading the orbital angular momentum operators \(\mathbf{L}^{(i)}\). 
+* `file_lam` : File name for reading the SOC parameters $\lambda_i$ from plain text format.
+* `file_soc` : File name for reading the orbital angular momentum operators $\mathbf{L}^{(i)}$. 
             hdf5 or plain text format.
 
 ### Output ###

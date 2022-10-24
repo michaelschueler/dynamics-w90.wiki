@@ -192,3 +192,32 @@ Computes angle-resolved photoemission spectrum from Wannier functions.
 
 Computes angle-resolved photoemission spectrum from Wannier functions.
 This is the MPI parallelized version of [arpes](#arpes); the input and output are identical.
+
+## K-points input ##
+
+Some of the programs require k-point input, which is controlled by the `KPOINTS` namelist.
+
+ which is passed as the `file_kpts` variable. This file is a plain text input file specifying 
+the k-points in three formats:
+!! * A row-by-row list of points. Triggered by `kpoints_type="list"`.
+!! * A path specified by the special points and the number of points in between.
+!!   Triggerd by `kpoints_type="path"`.
+!! * A grid covering the full Brillouin zone. Triggerd by `kpoints_type="grid"`.
+!! 
+!! If `kpoints_type="list"` the code expects a list of k-points with kx (1st column),
+!! ky (2nd column), and kz (3d column). Input in reduced coordinates is expected.
+!! If `kpoints_type="path"` a path in k-space will be constructed from the input. 
+!! The `file_kpts` file has the following format:
+!! ```
+!!    npoints ndim
+!!    nseg1 nseg2 ...
+!!    point1 
+!!    point2
+!!    ..
+!! ```
+!! Here, `npoints` is the number of points to pass through, while `nseg1` is the number 
+!! of segments between `point1` and `point2` and so on. Below the special points are listed.
+!! 
+!! 
+!! For `kpoints_type="grid"`, the number of points along the reciprocal lattice directions 
+!! `nk1`, `nk2`, `nk3` is read from the `KPOINTS` name list.

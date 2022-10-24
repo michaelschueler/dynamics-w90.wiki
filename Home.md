@@ -1,6 +1,4 @@
-<p align="center">
 ![dynamics-w90-logo](https://user-images.githubusercontent.com/53534090/197502799-cdeefb8c-6de6-4f3b-b52c-17af09db9849.svg)
-</p>
 
 The **dynamics-w90** package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
 

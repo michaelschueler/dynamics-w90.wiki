@@ -31,4 +31,4 @@ The **dynamics-w90** package builds on the [Wannier90](http://www.wannier.org) c
 
 ## License ##
 
-This project is licensed under the MPL 2.0 License - see the [[LICENSE]]file for details.
+This project is licensed under the MPL 2.0 License - see the [[LICENSE]] file for details.

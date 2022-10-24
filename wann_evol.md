@@ -3,16 +3,16 @@
 
  ## Description ##
 
- Computes the time evolution of the density matrix \(\rho(\mathbf{k},t)\) in the
- presence of an external electric field \(\mathbf{E}(t)\) (dipole approximation).
+ Computes the time evolution of the density matrix $\rho(\mathbf{k},t)$ in the
+ presence of an external electric field $\mathbf{E}(t)$ (dipole approximation).
  The evolution can treated as fully coherent or as dissipative. 
- The initial state \(\rho_\mathrm{eq}(\mathbf{k},t)\) is computed in thermal equilibrium.
+ The initial state $\rho_\mathrm{eq}(\mathbf{k},t)$ is computed in thermal equilibrium.
  
  In the coherent case the evolution is computed by the unitary time-stepping 
  $$\rho(\mathbf{k},t_{n+1}) = U(\mathbf{k},t_{n+1},t_n) \rho(\mathbf{k},t_{n}) 
  U^\dagger(\mathbf{k},t_{n+1},t_n), $$ 
- where \(U(\mathbf{k},t_{n+1},t_n)\) is the time-evolution operator for time step 
- \(t_{n+1} = t_n + \Delta t\). We use the 4th order commutator-free method from
+ where $U(\mathbf{k},t_{n+1},t_n)$ is the time-evolution operator for time step 
+ $t_{n+1} = t_n + \Delta t$. We use the 4th order commutator-free method from
  [J. Comp. Phys. 230, 5930 (2011)](http://www.sciencedirect.com/science/article/pii/S0021999111002300).
 
  In the dissipative case we solve 
@@ -20,10 +20,10 @@
  as an ODE using the 5th order Runge-Kutta-Fehlberg method. The dissipation term is given by
  $$D[\rho(\mathbf{k},t)] = \frac{\rho(\mathbf{k},t) - \rho_\mathrm{eq}(\mathbf{k})}{T_1} 
  + \left(\frac{1}{T_1} - \frac{1}{T_2}\right) \rho_\mathrm{off}(\mathbf{k},t) , $$ 
- where \(\rho_\mathrm{off}(\mathbf{k},t)\) is a purely off-diagonal matrix in the basis of the
- instantaneous Hamiltonian \(H(\mathbf{k},t)\) (Houston basis).
+ where $\rho_\mathrm{off}(\mathbf{k},t)$ is a purely off-diagonal matrix in the basis of the
+ instantaneous Hamiltonian $H(\mathbf{k},t)$ (Houston basis).
 
- The time-dependent Hamiltonian \(H(\mathbf{k},t)\) is constructed in velocity gauge (VG) or dipole gauge (DG).
+ The time-dependent Hamiltonian $H(\mathbf{k},t)$ is constructed in velocity gauge (VG) or dipole gauge (DG).
  In case of VG, both the Hamiltonian and the density matrix are presented in the band basis, while
  the basis of Wannier orbitals is used in the DG. Check 
  [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 

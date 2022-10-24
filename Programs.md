@@ -1,6 +1,6 @@
 The dynamics-w90 package contains the following programs:
 
-1. [[wann_evol]] / [[wann_evol_mpi]]: Computes the time-dependent dynamics of an electron system described by a Wannier Hamiltonian upon laser excitation and computes various observables. Direct implementation of the gauge-invariant formulation from [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 
+1. [wann_evol](#wann_evol) / [[wann_evol_mpi]]: Computes the time-dependent dynamics of an electron system described by a Wannier Hamiltonian upon laser excitation and computes various observables. Direct implementation of the gauge-invariant formulation from [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 
 2. [[wann_calc]]: Calculation of band properties including orbital weights, spin texture, Berry curvature and orbital angular momentum (OAM). We implemented the modern theory of OAM to include all non-local contributions.
 3. [[wann_prune]]: Compresses a Wannier Hamiltonian by cutting small hopping amplitudes. Output can be written in original Wannier90 or in hdf5 format.
 4. [[wann_soc]]: Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling (SOC).
@@ -19,17 +19,20 @@ The evolution can treated as fully coherent or as dissipative.
 The initial state $\rho_\mathrm{eq}(\mathbf{k},t)$ is computed in thermal equilibrium.
 
 In the coherent case the evolution is computed by the unitary time-stepping 
-$$\rho(\mathbf{k},t_{n+1}) = U(\mathbf{k},t_{n+1},t_n) \rho(\mathbf{k},t_{n}) 
-U^\dagger(\mathbf{k},t_{n+1},t_n), $$ 
+
+$$\rho(\mathbf{k},t_{n+1}) = U(\mathbf{k},t_{n+1},t_n) \rho(\mathbf{k},t_{n}) U^\dagger(\mathbf{k},t_{n+1},t_n), $$ 
+
 where $U(\mathbf{k},t_{n+1},t_n)$ is the time-evolution operator for time step 
 $t_{n+1} = t_n + \Delta t$. We use the 4th order commutator-free method from
 [J. Comp. Phys. 230, 5930 (2011)](http://www.sciencedirect.com/science/article/pii/S0021999111002300).
 
 In the dissipative case we solve 
+
 $$ \frac{d}{dt}\rho(\mathbf{k},t) = -i [H(\mathbf{k},t),\rho(\mathbf{k},t) ] + D[\rho(\mathbf{k},t)] $$
+
 as an ODE using the 5th order Runge-Kutta-Fehlberg method. The dissipation term is given by
-$$D[\rho(\mathbf{k},t)] = \frac{\rho(\mathbf{k},t) - \rho_\mathrm{eq}(\mathbf{k})}{T_1} 
-+ \left(\frac{1}{T_1} - \frac{1}{T_2}\right) \rho_\mathrm{off}(\mathbf{k},t) , $$ 
+
+$$D[\rho(\mathbf{k},t)] = \frac{\rho(\mathbf{k},t) - \rho_\mathrm{eq}(\mathbf{k})}{T_1} + \left(\frac{1}{T_1} - \frac{1}{T_2}\right) \rho_\mathrm{off}(\mathbf{k},t) , $$ 
 where $\rho_\mathrm{off}(\mathbf{k},t)$ is a purely off-diagonal matrix in the basis of the
 instantaneous Hamiltonian $H(\mathbf{k},t)$ (Houston basis).
 

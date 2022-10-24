@@ -88,7 +88,7 @@ The time and field strength is expected in atomic units.
 
 #### KPOINTS ####
 Specification of the k-points, which can be along a path, a Monkhorst-Pack grid, or a user-supplied. 
-See [[Read_Kpoints]] for details.
+[K-points input](#K-points input) for details.
 
 ### Output ###
 If compiled with HDF5 support, after running the code the hdf5 file `output_prefix_observables.h5` will be produced. 

@@ -144,7 +144,7 @@ Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling 
 Atomic SOC is incorporated by adding an on-site term to the Wannier Hamiltonian 
 $H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$.
 
-$$ \tilde{H}_{ab} = H_{ab} \delta_{\sigma \sigma^\prime} $$
+$ \tilde{H}_{ab} = H_{ab} \delta_{\sigma \sigma^\prime} $
 
 $$ \tilde{H}_{ab} = H_{ab} \delta_{\sigma \sigma^\prime} + \delta_{\mathbf{R},\mathbf{R}^\prime} \sum^{n_g}_{i=1} \lambda_i \langle m \sigma | \mathbf{L}^{(i)}\cdot \mathbf{S} | m^\prime \sigma^\prime \rangle .$$
 

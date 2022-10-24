@@ -1,6 +1,8 @@
 # dynamics-w90: Time-dependent dynamics and band properties from Wannier functions #
 
-![hhg_bands](https://user-images.githubusercontent.com/53534090/197132049-ea86a7d0-4ad0-4804-bf7b-d8f4dbd23d6c.svg)
+![dynamics-w90-logo](https://user-images.githubusercontent.com/53534090/197502799-cdeefb8c-6de6-4f3b-b52c-17af09db9849.svg)
+
+
 
 The *dynamics-w90* package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
 

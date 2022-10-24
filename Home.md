@@ -1,10 +1,7 @@
-# dynamics-w90: Time-dependent dynamics and band properties from Wannier functions #
-
 ![dynamics-w90-logo](https://user-images.githubusercontent.com/53534090/197502799-cdeefb8c-6de6-4f3b-b52c-17af09db9849.svg)
 
 
-
-The *dynamics-w90* package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
+The **dynamics-w90** package is a collection of codes for describing light-matter coupling and related properties from Wannier functions. The code is under active development by [Michael Schüler](https://sites.google.com/view/schueler-research-group/home) and collaborators.
 
 The programs are written in modern Fortran, while interface and plotting scripts are written in python.
 
@@ -19,12 +16,15 @@ The programs are written in modern Fortran, while interface and plotting scripts
 * Calculation angle-resolved photoemission spectra.
 
 ### Planned future features ###
-* Calculation angle-resolved photoemission spectra in plane-wave approximation.
 * Electron-phonon scattering dynamics within the Boltzmann equation approach.
 * Implementation of the generalized Kadanoff-Baym ansatz.
 
 See the [[Programs]] section for more details on the available programs and how to run them.
 
+## Installation ## 
+
+Details on how to install **dynamics-w90** can be found on the [[Installation]] page.
+
 ## Description ##
 
-The *dynamics-w90* package builds on the [Wannier90](http://www.wannier.org) code for obtaining projective or maximally localized Wannier functions. The [[Formalism]] section describes the methodology in more detail.
+The **dynamics-w90** package builds on the [Wannier90](http://www.wannier.org) code for obtaining projective or maximally localized Wannier functions. The [[Formalism]] section describes the methodology in more detail.

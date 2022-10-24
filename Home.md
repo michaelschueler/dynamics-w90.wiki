@@ -28,3 +28,7 @@ Details on how to install **dynamics-w90** can be found on the [[Installation]] 
 ## Description ##
 
 The **dynamics-w90** package builds on the [Wannier90](http://www.wannier.org) code for obtaining projective or maximally localized Wannier functions. The [[Formalism]] section describes the methodology in more detail.
+
+## License ##
+
+This project is licensed under the MPL 2.0 License - see the [[LICENSE]]file for details.

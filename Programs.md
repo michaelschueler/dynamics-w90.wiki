@@ -1,6 +1,6 @@
 The dynamics-w90 package contains the following programs:
 
-1. [wann_evol](#wann_evol) / [[wann_evol_mpi]]: Computes the time-dependent dynamics of an electron system described by a Wannier Hamiltonian upon laser excitation and computes various observables. Direct implementation of the gauge-invariant formulation from [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 
+1. [wann_evol](#wann_evol) / [wann_evol_mpi](#wann_evol_mpi): Computes the time-dependent dynamics of an electron system described by a Wannier Hamiltonian upon laser excitation and computes various observables. Direct implementation of the gauge-invariant formulation from [Phys. Rev. B 103, 1155409 (2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409) 
 2. [[wann_calc]]: Calculation of band properties including orbital weights, spin texture, Berry curvature and orbital angular momentum (OAM). We implemented the modern theory of OAM to include all non-local contributions.
 3. [[wann_prune]]: Compresses a Wannier Hamiltonian by cutting small hopping amplitudes. Output can be written in original Wannier90 or in hdf5 format.
 4. [[wann_soc]]: Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling (SOC).
@@ -10,6 +10,9 @@ The dynamics-w90 package contains the following programs:
  Wannier Hamiltonian upon laser excitation and computes various observables.
 
 ## wann_evol ##
+
+Computes the time-dependent dynamics of an electron system described by a 
+Wannier Hamiltonian upon laser excitation and computes various observables.
 
 ### Description ###
 
@@ -92,3 +95,91 @@ If compiled with HDF5 support, after running the code the hdf5 file `output_pref
 The observables can be plotted by using the script `python_utils/plot_obs.h5`.
 Without HDF5 support there will be several output files `output_prefix_etot.txt`, `out/output_prefix_curr.txt` 
 etc. that can directly be plotted or read by numpy's `loadtxt`.
+
+## wann_evol_mpi ##
+
+Computes the time-dependent dynamics of an electron system described by a 
+Wannier Hamiltonian upon laser excitation and computes various observables.
+This is the MPI parallelized version of [wann_evol](#wann_evol); the input and output are identical.
+
+## wann_calc ##
+Computes various Berry-phase related quantities from a Wannier Hamiltonian.
+The Hamiltonian can also be extended to a slab geometry.
+
+## wann_prune ##
+Compresses a Wannier Hamiltonian by cutting small hopping amplitudes. 
+Output can be written in original Wannier90 or in HDF5 format.
+
+### How to run ###
+Run the `wann_prune` program by
+```
+./exe/wann_prune.x input_file output_file
+```
+If no output file is provided as the second argument, the program will run, but
+no output will be produced.
+
+### Input variables ###
+Input variables are read from `input_file` in Fortran name list format. The following
+name list tags and variables are read:
+#### HAMILTONIAN ####
+* `file_ham` : File name for reading the Hamiltonian. Can be hdf5 format (`*.h5`) or
+            Wannier90 format (`*.dat` or `*.tb`)
+* `file_xyz` : File name for reading the Wannier centers. Only relevant if the 
+            Hamiltonian is given in Wannier90 format. If not provided,
+            the Wannier centers are not read and the output Hamiltonian will not
+            contain the Wannier centers.
+* `energy_thresh`: Threshold for cutting hopping amplitudes. Unit: atomic units.
+
+### Output ###
+The pruned Hamiltonian will be written to `output_file` (if given). The file extension
+is used to determine the file format: `h5` triggers hdf5 output (if compiled with hdf5 support),
+otherwise the Wannier90 plain text format is used.
+
+## wann_soc ##
+
+Extends a Wannier Hamiltonian in spin space and adds atomic spin-orbit coupling (SOC).
+
+### Description ###
+
+Atomic SOC is incorporated by adding an on-site term to the Wannier Hamiltonian 
+$H_{m\mathbf{R},m^\prime\mathbf{R}^\prime}$.
+
+$$H^\mathrm{SOC}_{m\sigma\mathbf{R},m^\prime\sigma^\prime\mathbf{R}^\prime} = H_{m\mathbf{R},m^\prime\mathbf{R}^\prime} \delta_{\sigma \sigma^\prime} + \delta_{\mathbf{R},\mathbf{R}^\prime} \sum^{n_g}_{i=1} \lambda_i \langle m \sigma | \mathbf{L}^{(i)}\cdot \mathbf{S} | m^\prime \sigma^\prime \rangle .$$
+
+
+Here, we assume that the orbitals $m$ of the original Hamiltonian are grouped into $n_g$ groups that are represented
+by the same orbital angular momentum operator $\mathbf{L}^{(i)$. Typically this corresponds to a including
+all 3 p, 5 d, ... orbitals per atom in the Wannier basis.
+
+The program reads the original Wannier Hamiltonian, a file containg the orbital angular momentum operators
+$\mathbf{L}^{(i)}$, and a plain text file with the $n_g$ values of $\lambda_i$. The helper script
+`SOCInput.py` (for hdf5 format) or `SOCInput_txt.py` (plain text format) in the `python_utils` directory
+can be used to create the corresponding input files.
+
+### How to run ###
+Run the `wann_soc` program by
+```
+./exe/wann_soc.x input_file output_file
+```
+If no output file is provided as the second argument, the program will run, but
+no output will be produced.
+
+### Input variables ###
+Input variables are read from `input_file` in Fortran name list format. The following
+name list tags and variables are read:
+#### HAMILTONIAN ####
+* `file_ham` : File name for reading the Hamiltonian without SOC. Can be hdf5 format (`*.h5`) or
+            Wannier90 format (`*.dat` or `*.tb`)
+* `file_xyz` : File name for reading the Wannier centers. Only relevant if the 
+            Hamiltonian is given in Wannier90 format. If not provided,
+            the Wannier centers are not read and the output Hamiltonian will not
+            contain the Wannier centers.
+* `file_lam` : File name for reading the SOC parameters \(\lambda_i\) from plain text format.
+* `file_soc` : File name for reading the orbital angular momentum operators \(\mathbf{L}^{(i)}\). 
+            hdf5 or plain text format.
+
+### Output ###
+The Hamiltonian including SOC will be written to `output_file` (if given). The file extension
+is used to determine the file format: `h5` triggers hdf5 output (if compiled with hdf5 support),
+otherwise the Wannier90 plain text format is used.
+

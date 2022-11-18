@@ -200,3 +200,54 @@ can not be interpreted as the occupation of the equilbrium state $|\psi_{\mathbf
 
 
 ## Photoemission ##
+
+The intensity of angle-resolved photoemission spectroscopy (ARPES) is described by Fermi's Golden rule
+
+ $$   I(\mathbf{k},E) = \sum_{\alpha} f_{\alpha}(\mathbf{k}) |M_\alpha(\mathbf{k},E)|^2 \delta(\varepsilon_\alpha(\mathbf{k}) + \omega - E) . $$
+
+Here, the energy of the photoelectron (final-state energy) is denoted by $E$, while $\omega$ stands for the photon energy. Consistent with the geometry of ARPES experiments, we assume a two-dimensional system or a slab here ($\mathbf{k}$ denotes the momentum parallel to the surface).
+
+Besides the band structure $\varepsilon_\alpha(\mathbf{k})$, the central ingredient to compute ARPES is the photoemission matrix element $M_\alpha(\mathbf{k},E)$, defined as
+
+$$    M_\alpha(\mathbf{k},E) = \langle \chi_{\mathbf{k},E} | \mathbf{e}\cdot \hat{\mathbf{O}} | \psi_{\mathbf{k}\alpha}\rangle .   $$
+
+The dipole operator $\hat{\mathbf{O}}$ can be treated either in velocity gauge $\hat{\mathbf{O}} = \hat{\mathbf{p}}$ or in dipole gauge $\hat{\mathbf{O}} = \hat{\mathbf{r}}$. The final state is denoted by $|\chi_{\mathbf{k},E}\rangle$. For convenience we also introduce the cell-periodic final state $|\tilde{\chi}_{\mathbf{k},E}\rangle$. The dipole gauge involves a sublety: the ill-definedness of the position operator $\hat{\mathbf{r}}$ in the Bloch basis. The modern theory of polarization~\cite{resta_quantum-mechanical_1998} solves this problem and provides a rigorous definition of the matrix elements in the language of Berry connections. Adopting the results from Resta~\cite{resta_quantum-mechanical_1998}, the photoemission matrix element in dipole gauge can be expressed as
+
+$$     M_\alpha^\mathrm{DG}(\mathbf{k},E) = i  \mathbf{e} \cdot \langle \tilde{\chi}_{\mathbf{k},E} | \nabla_{\mathbf{k}} u_{\mathbf{k}\alpha}\rangle . $$
+
+In dynamics-w90 we compute the matrix elements directly from the Wannier representation of the Bloch-wave functions. Exploiting the out-of-plane momentum conservation, one finds 
+
+$$    M_\alpha^\mathrm{VG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi^*_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) \mathbf{e}\cdot \hat{\mathbf{p}}
+    \phi_j(\mathbf{r}) $$
+
+in velocity gauge, and
+
+$$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi^*_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) \mathbf{e}\cdot \mathbf{r}
+    \phi_j(\mathbf{r}) + i \sum_{j} \mathbf{e} \cdot \nabla_{\mathbf{k}} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi_{\mathbf{k},E}^{*}(\mathbf{r} + \mathbf{r}_j)
+    \phi_j(\mathbf{r})  $$
+
+for the dipole gauge. 
+
+So far we have not used any approximation (if the Wannier representation is accurate). As the first simplification we ignore the second term in the matrix elements in dipole gauge, corresponding to the atom-centered approximation (ACA). Note the existence of this term has been overlooked in most of the literature until the modern theory of polarization provided the complete picture of dipole moments in solids. Nevertheless, the ACA is a good approximation in many systems, in particular in the typical case where the ARPES signal at specific momenta can be associated to a single atomic site within the unit cell.  
+
+The second major approximation concerns the final states. In \textsc{dynamics-w90} we approximate them either by damped plane waves (PWs) or as Coulomb waves (CWs) scattered from each atom separately:
+ 
+$$    \chi_{\mathbf{k},E}(\mathbf{r}) = 4\pi e^{\lambda z}\sum_{l m} i^l e^{i \sigma_l} \xi_{l}(p r) Y_{lm}(\Omega_{\mathbf{r}})Y_{l m}^{*}(\Omega_{\mathbf{p}}) . $$
+
+We introduced the three-dimensional momentum vector $\mathbf{p}$ whose in-plane compontent is equivalent is to $\mathbf{k}$, whiles its out-of-plane component is defined by the kinetic energy $E$: $p_\perp = \sqrt{2E}$. The finite escape depth of the photoelectrons is described by an expontential decay for negative $z$ (the vacuum is assumed to be located at $z\rightarrow +\infty$). For plane waves, the radial part is given by the spherical Bessel function, $\xi_l(\rho) = j_l(\rho)$ with $\sigma_l=0$. Coulomb waves are defined by the regular Coulomb function $\xi_l(\rho) = F_l(\eta,\rho)$ and the Coulomb phase shifts $\sigma_l = \mathrm{arg}[\Gamma(l + 1 + i \eta)]$. The positive residual charge of the atom $Z$ defines the Sommerfeld parameter $\eta = -Z/p$.
+
+We further use the following property
+
+$$ \chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) = e^{i \mathbf{p}\cdot \mathbf{r}_j} e^{\lambda z_j} \chi_{\mathbf{k},E}(\mathbf{r}) , $$
+
+which holdes for PWs, but is an approximation for CWs. Thus we obtain the ACA expansion of the photoemission matrix elements 
+
+$$    M_\alpha^\mathrm{VG,DG}(\mathbf{k},E) = 4\pi \sum_{j} C_{j\alpha}(\mathbf{k}) e^{i \mathbf{p}\cdot \mathbf{r}_j} e^{\lambda z_j}  \sum_{lm} i^{-l} e^{-i \sigma_l} Y_{l m}(\Omega_{\mathbf{p}}) F^\mathrm{VG,DG}_{lm}(p) ,  $$
+
+where $F_{lm}^\mathrm{VG,DG}(p)$ is the atomic scattering amplitude:
+
+$$     F_{lm}^\mathrm{VG,DG}(p) = \int d \mathbf{r}\, Y_{lm}^{*}(\Omega_{\mathbf{r}}) \xi_l(pr) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}}^\mathrm{VG,DG} \phi_j(\mathbf{r}). $$
+
+If the exponential decay term $e^{\lambda z}$ does not change much over the extend of the orbital $\phi_j(\mathbf{r})$, one can employ the commonly used approximation of neglecting it in the scattering amplitude $F^\mathrm{VG,DG}_{lm}(p)$. In this case, the finite escape depth of the photoelectrons is entering only the matrix elements $M_\alpha^\mathrm{VG,DG}(\mathbf{k},E)$, where the contribution of each orbital is suppressed by the factor $e^{\lambda z_j}$ with $z_j$ denoting the $z$ coordinate of the Wannier center $\mathbf{r}_j$.
+
+In summary, the following options and approximations for the calculation of the photoemission matrix elements are available in dynamics-w90:

@@ -95,6 +95,16 @@ $$ L_{\alpha}^\mu(\mathbf{k})= -i \epsilon_{\mu \nu \nu^\prime} \sum_{\alpha^\pr
 
 The OAM and the Berry curvature are thus very similar share the identical transformation properties under symmetry operations. In case there are only two (relevant) bands, the sum over $\alpha^\prime$ reduces to a single term, in which case one obtains the direct proportionality $L^\mu_\alpha(\mathbf{k}) = (\varepsilon_{\alpha}(\mathbf{k})  - \varepsilon_{\alpha^\prime}(\mathbf{k}) ) \Omega^\mu_\alpha(\mathbf{k})$.
 
+### Spin extensions ###
+
+In systems with spin-orbit coupling (SOC) external fields can induce a spin response, such as the spin-Hall effect. In dynamics-w90 we treat the full non-collinear spin texture by constructing the Wannier Hamiltonian in spin space. The eigenvector of band $\alpha$ are then to be understood to carry an explicit spin index: $C_{j\alpha}(\vec{k})\rightarrow C_{j\sigma\alpha}(\vec{k})$. To compute spin-resolved quantities, we define the spin Berry connection
+
+$$A^{\mu\gamma}_{\alpha\alpha^\prime}(\vec{k}) = i \langle u_{\vec{k}\alpha}| \hat \sigma ^\gamma | \partial_\mu u_{\vec{k}\alpha} \rangle ,$$
+
+where $\hat{\sigma}^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
+
+$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C^{*}_{j\alpha\sigma}(\mathbf{k}) [\sigma^\gamma]_{\sigma \sigma^\prime} \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
+
 ## Slab construction ##
 
 ## Time-dependent dynamics ##

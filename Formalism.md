@@ -46,10 +46,25 @@ Here, the vector potential couples to the velocity matrix elements $v^\mu_{\alph
 The velocity matrix elements can be expressed in terms of the Berry connections via
 
 $$ v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \partial_\mu \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
-    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) A^\mu_{\alpha\alpha^\prime}(\mathbf{k})  \mathcal{A}. $$
+    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) A^\mu_{\alpha\alpha^\prime}(\mathbf{k}). $$
 
 
 ## Berry-phase quantities ## 
+
+The Berry connection $A^{\mu}_{\alpha \alpha^\prime}(\vec{k})$ is fundamental to the Berry-phase quantities, in particular the modern theory of polarization and magnetiztion. In dynamics-w90 we derive other Berry-phase quantities directly from the Berry connection.
+
+### Berry curvature ###
+
+The Berry curvature for band $\alpha$ and direction $\mu$ is defined as 
+
+$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\nu^\prime} \langle \partial_\nu u_{\vec{k}\alpha} | \partial_{\nu^\prime} u_{\vec{k}\alpha} \rangle \ , $$
+
+where $\epsilon_{\mu\nu\nu^\prime}$ denotes the Levi-Civita tensor (Einstein sum convention implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
+
+$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\nu^\prime} \sum_{\alpha^\prime\ne\alpha} A^{\nu}_{\alpha\alpha^\prime}(\vec{k}) A^{\nu^\prime}_{\alpha^\prime \alpha}(\vec{k}), $$
+which is the expression implemented in dynamics-w90. 
+
+
 
 ## Slab construction ##
 

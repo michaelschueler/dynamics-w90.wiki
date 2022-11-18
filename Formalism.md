@@ -30,7 +30,7 @@ where $|u_{\mathbf{k}\alpha}\rangle$ denotes the cell-periodic part of the Bloch
 
 In Wannier representation the Berry connection is computed as 
 
-$$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = \sum_{j j^\prime} C^{*}_{j\alpha}(\mathbf{k}) \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
+$$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k}) \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
     
 The second term describes the gauge-dependent derivative of the eigenvectors. Following [Yates et al.](yates_spectral_2007), the derivative is calculated from perturbation theory. For non-degenerate bands one finds 
 
@@ -103,7 +103,7 @@ $$A^{\mu\gamma}_{\alpha\alpha^\prime}(\vec{k}) = i \langle u_{\vec{k}\alpha}| \h
 
 where $\hat{\sigma}^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
 
-$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C^{*}_{j\alpha\sigma}(\mathbf{k}) [\sigma^\gamma]_{\sigma \sigma^\prime} \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
+$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C_{j\alpha\sigma}^{*}(\mathbf{k}) [\sigma^\gamma]_{\sigma \sigma^\prime} \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
 
 ## Slab construction ##
 

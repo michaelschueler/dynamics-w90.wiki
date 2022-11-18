@@ -103,7 +103,7 @@ $$A_{\alpha\alpha^\prime}^{\mu\gamma}(\mathbf{k}) = i \langle u_{\mathbf{k}\alph
 
 where $s^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
 
-$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C_{j\alpha\sigma}^{*}(\mathbf{k}) [s^\gamma]_{\sigma \sigma^\prime} \left[ D_{j j^\prime}^{\mu}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime \sigma}(\mathbf{k}). $$
+$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C_{j\alpha\sigma}^{*}(\mathbf{k}) s_{\sigma \sigma^\prime}^{\gamma} \left[ D_{j j^\prime}^{\mu}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime \sigma}(\mathbf{k}). $$
 
 ## Slab construction ##
 

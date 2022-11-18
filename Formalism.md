@@ -99,11 +99,11 @@ The OAM and the Berry curvature are thus very similar share the identical transf
 
 In systems with spin-orbit coupling (SOC) external fields can induce a spin response, such as the spin-Hall effect. In dynamics-w90 we treat the full non-collinear spin texture by constructing the Wannier Hamiltonian in spin space. The eigenvector of band $\alpha$ are then to be understood to carry an explicit spin index: $C_{j\alpha}(\vec{k})\rightarrow C_{j\sigma\alpha}(\vec{k})$. To compute spin-resolved quantities, we define the spin Berry connection
 
-$$A^{\mu\gamma}_{\alpha\alpha^\prime}(\vec{k}) = i \langle u_{\vec{k}\alpha}| \hat \sigma ^\gamma | \partial_\mu u_{\vec{k}\alpha} \rangle ,$$
+$$A^{\mu\gamma}_{\alpha\alpha^\prime}(\vec{k}) = i \langle u_{\vec{k}\alpha}| s^\gamma | \partial_\mu u_{\vec{k}\alpha} \rangle ,$$
 
-where $\hat{\sigma}^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
+where $s^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
 
-$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C_{j\alpha\sigma}^{*}(\mathbf{k}) [\sigma^\gamma]_{\sigma \sigma^\prime} \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
+$$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\sigma \sigma^\prime} C_{j\alpha\sigma}^{*}(\mathbf{k}) [s^\gamma]_{\sigma \sigma^\prime} \left[ D{j j^\prime}^{\mu}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime \sigma}(\mathbf{k}). $$
 
 ## Slab construction ##
 

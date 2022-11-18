@@ -107,11 +107,11 @@ $$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\s
 
 ## Slab construction ##
 
-Having obtained the Wannier Hamiltonian for a bulk system, it is possible to construct a slab to study surface states. To this end the three-dimensional lattice vectors $\mathbf{R}$ are seperated into in-plane and out-of-plane compontents. In dynamics-w90 we assume the slab is constructed along the $\mathbf{c} = \mathbf{a}_1\times \mathbf{a}_2$ direction, where $\mathbf{a}_{1,2}$ are the in-plane lattice vectors. Thus, the lattice vectors can be separated into
+Having obtained the Wannier Hamiltonian for a bulk system, it is possible to construct a slab to study surface states. To this end the three-dimensional lattice vectors $\mathbf{R}$ are seperated into in-plane and out-of-plane compontents. In dynamics-w90 we assume the slab is constructed along the $\mathbf{c} = \mathbf{a}\_1\times \mathbf{a}\_2$ direction, where $\mathbf{a}_{1,2}$ are the in-plane lattice vectors. Thus, the lattice vectors can be separated into
 
 $$ \mathbf{R} = \mathbf{R}_\parallel + l \mathbf{c} = n_1 \mathbf{a}_1 + n_2 \mathbf{a}_2  + l \mathbf{c} . $$
 
-This decompositions ensures that each crystal plane labeled by $l$ is equivalent. The corresponding reciprocal space becomes two-dimensional: $\mathbf{k}\rightarrow \mathbf{k}_\parallel = x_1 \mathbf{b}_1 + x_2 \mathbf{b}_2$, with $\mathbf{b}_{1,2}$ denoting the two-dimensional reciprocal lattice vectors corresponding to $\mathbf{a}_{1,2}$.
+This decompositions ensures that each crystal plane labeled by $l$ is equivalent. The corresponding reciprocal space becomes two-dimensional: $\mathbf{k}\rightarrow \mathbf{k}\_\parallel = x_1 \mathbf{b}\_1 + x_2 \mathbf{b}\_2$, with $\mathbf{b}\_{1,2}$ denoting the two-dimensional reciprocal lattice vectors corresponding to $\mathbf{a}\_{1,2}$.
 
 The Wannier Hamiltonian is obtained from modifying the Fourier transformation. Due to translational invariance of the bulk Hamiltonian, the hopping matrix elements obey
 
@@ -138,7 +138,7 @@ assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}_\p
 
 $$ \tilde{\mathbf{D}}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}\_{j j^\prime, l l^\prime}(\mathbf{R}\_\parallel) . $$
 
-The advantage of this identification is that $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ in \textsc{Wannier90} format allows to directly use \textsc{postw90.x} to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
+The advantage of this identification is that $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ in \textsc{Wannier90} format allows to directly use \textsc{postw90.x} to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
 
 ## Time-dependent dynamics ##
 

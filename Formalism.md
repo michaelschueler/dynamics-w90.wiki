@@ -57,14 +57,30 @@ The Berry connection $A^{\mu}_{\alpha \alpha^\prime}(\vec{k})$ is fundamental to
 
 The Berry curvature for band $\alpha$ and direction $\mu$ is defined as 
 
-$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\nu^\prime} \langle \partial_\nu u_{\vec{k}\alpha} | \partial_{\nu^\prime} u_{\vec{k}\alpha} \rangle \ , $$
+$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\gamma} \langle \partial_\nu u_{\vec{k}\alpha} | \partial_{\gamma} u_{\vec{k}\alpha} \rangle \ , $$
 
-where $\epsilon_{\mu\nu\nu^\prime}$ denotes the Levi-Civita tensor (Einstein sum convention implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
+where $\epsilon_{\mu\nu\nu^\prime}$ denotes the Levi-Civita tensor (Einstein sum convention over cartesian indices implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
 
 $$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\gamma} \sum_{\alpha^\prime\ne\alpha} A_{\alpha\alpha^\prime}^{\nu}(\vec{k}) A_{\alpha^\prime \alpha}^{\gamma}(\vec{k}), $$
 
 which is the expression implemented in dynamics-w90. 
 
+From formal point of view all bands $\alpha^\prime$ are included in the above sum. However, to relate the Berry curvature to the anomalous Hall effect via the Kubo formula, the sum over the intermediate states $\alpha$ needs to be modified. For occupied bands $\alpha$, $\alpha^\prime$ should run over unoccupied states only. Both the calculation of the formal and the Kubo Berry curvature are available in dynamics-w90.
+
+### Quantum metric ###
+
+The quantum metric, also known as Fubini-study metric, corresponds to the hermitian part of the quantum geometric tensor. For the cell-periodic Bloch state with band index $\alpha$, the quantum metric is defined as
+
+$$ g^{\mu\nu}_\alpha(\vec{k}) = \frac{1}{2}\langle \partial_\mu u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle
+    + \frac{1}{2}\langle \partial_\nu u_{\vec{k}\alpha} | \partial_\mu u_{\vec{k}\alpha} \rangle -  \langle\partial_\mu u_{\vec{k}\alpha} |  u_{\vec{k}\alpha} \rangle\langle u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle . $$
+
+Inserting a complete set of Bloch states and using the definition of the Berry connection we find the compact expression
+
+$$g^{\mu\nu}_\alpha(\vec{k}) = - \mathrm{Re}\sum_{\alpha^\prime \ne \alpha} A^\mu_{\alpha\alpha^\prime}(\vec{k}) 
+    A^\nu_{\alpha^\prime\alpha}(\vec{k}) . $$
+
+The quantum metric can be connected current noise [(Neupert 2013)](https://link.aps.org/doi/10.1103/PhysRevB.87.245103) or to the linear dichroism in photoabsorption
+[(Von Gersdorff 2021)](https://link.aps.org/doi/10.1103/PhysRevB.104.195133) via a Kubo formula. To obtain the definition of the quantum metric compatible with the Kubo formula, the sum over intermediate bands $\alpha^\prime$ needs to be restricted to unoccupied states (assuming the band $\alpha$ is occupied).
 
 
 ## Slab construction ##

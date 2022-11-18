@@ -222,8 +222,8 @@ $$    M_\alpha^\mathrm{VG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int
 
 in velocity gauge, and
 
-$$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r} \ \chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}\_j) \mathbf{e}\cdot \mathbf{r}
-    \phi_j(\mathbf{r}) + i \sum_{j} \mathbf{e} \cdot \nabla_{\mathbf{k}} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j)
+$$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r} \ [\chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}\_j)]^* \mathbf{e}\cdot \mathbf{r}
+    \phi_j(\mathbf{r}) + i \sum_{j} \mathbf{e} \cdot \nabla_{\mathbf{k}} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\ [\chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j)]^*
     \phi_j(\mathbf{r})  $$
 
 for the dipole gauge. 
@@ -238,11 +238,11 @@ We introduced the three-dimensional momentum vector $\mathbf{p}$ whose in-plane 
 
 We further use the following property
 
-$$ \chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) = e^{i \mathbf{p}\cdot \mathbf{r}_j} e^{\lambda z_j} \chi_{\mathbf{k},E}(\mathbf{r}) , $$
+$$ \chi_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) = e^{i \mathbf{p}\cdot \mathbf{r}\_j} e^{\lambda z_j} \chi\_{\mathbf{k},E}(\mathbf{r}) , $$
 
 which holdes for PWs, but is an approximation for CWs. Thus we obtain the ACA expansion of the photoemission matrix elements 
 
-$$    M_\alpha^\mathrm{VG,DG}(\mathbf{k},E) = 4\pi \sum_{j} C_{j\alpha}(\mathbf{k}) e^{i \mathbf{p}\cdot \mathbf{r}_j} e^{\lambda z_j}  \sum_{lm} i^{-l} e^{-i \sigma_l} Y_{l m}(\Omega_{\mathbf{p}}) F^\mathrm{VG,DG}_{lm}(p) ,  $$
+$$    M_\alpha^\mathrm{VG,DG}(\mathbf{k},E) = 4\pi \sum_{j} C_{j\alpha}(\mathbf{k}) e^{i \mathbf{p}\cdot \mathbf{r}\_j} e^{\lambda z_j}  \sum_{lm} i^{-l} e^{-i \sigma_l} Y_{l m}(\Omega_{\mathbf{p}}) F^\mathrm{VG,DG}_{lm}(p) ,  $$
 
 where $F_{lm}^\mathrm{VG,DG}(p)$ is the atomic scattering amplitude:
 

@@ -46,7 +46,7 @@ Here, the vector potential couples to the velocity matrix elements $v^\mu_{\alph
 The velocity matrix elements can be expressed in terms of the Berry connections via
 
 $$ v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \partial_\mu \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
-    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) A^\mu_{\alpha\alpha^\prime}(\mathbf{k}) . $$
+    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) A^\mu_{\alpha\alpha^\prime}(\mathbf{k})  \mathcal{A}. $$
 
 
 ## Berry-phase quantities ## 

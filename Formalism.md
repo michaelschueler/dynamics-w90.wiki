@@ -1,9 +1,3 @@
----
-title: "Title"
-author: "Me"
-header-includes:
-   - \usepackage{amsmath}
----
 
 ## Wannier functions ##
 
@@ -48,10 +42,10 @@ The Berry connection directly define the light-matter coupling in the minimal co
 
 $$ H_{\alpha\alpha^\prime}(\mathbf{k},t) = \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime} - \frac{q}{m} \mathbf{A}(t)\cdot {\bf v}_{\alpha\alpha^\prime}(\mathbf{k}) + \frac{q^2\mathbf{A}(t)^2}{2m}\delta_{\alpha\alpha^\prime} \ . $$
 
-Here, the vector potential couples to the velocity matrix elements $\mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \langle \psi_{\mathbf{k}\alpha} | \hat{\mathbf{p}} | \psi_{\mathbf{k}\alpha^\prime}\rangle$. The velocity matrix elements can be expressed in terms of the Berry connections via
+Here, the vector potential couples to the velocity matrix elements $v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \langle \psi_{\mathbf{k}\alpha} | \hat{p}_\mu | \psi_{\mathbf{k}\alpha^\prime}\rangle$. The velocity matrix elements can be expressed in terms of the Berry connections via
 
-$$ \mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \nabla_{\mathbf{k}} \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
-    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) \mathbf{A}_{\alpha\alpha^\prime}(\mathbf{k}) . $$
+$$ v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \partial_\mu \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
+    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) A^\mu_{\alpha\alpha^\prime}(\mathbf{k}) . $$
 
 
 ## Berry-phase quantities ## 

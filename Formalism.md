@@ -71,12 +71,12 @@ From formal point of view all bands $\alpha^\prime$ are included in the above su
 
 The quantum metric, also known as Fubini-study metric, corresponds to the hermitian part of the quantum geometric tensor. For the cell-periodic Bloch state with band index $\alpha$, the quantum metric is defined as
 
-$$ g^{\mu\nu}_\alpha(\vec{k}) = \frac{1}{2}\langle \partial_\mu u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle
+$$ g_{\alpha}^{\mu\nu}(\vec{k}) = \frac{1}{2}\langle \partial_\mu u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle
     + \frac{1}{2}\langle \partial_\nu u_{\vec{k}\alpha} | \partial_\mu u_{\vec{k}\alpha} \rangle -  \langle\partial_\mu u_{\vec{k}\alpha} |  u_{\vec{k}\alpha} \rangle\langle u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle . $$
 
 Inserting a complete set of Bloch states and using the definition of the Berry connection we find the compact expression
 
-$$g^{\mu\nu}_\alpha(\vec{k}) = - \mathrm{Re}\sum_{\alpha^\prime \ne \alpha} A^\mu_{\alpha\alpha^\prime}(\vec{k}) 
+$$g_{\alpha}^{\mu\nu}(\vec{k}) = - \mathrm{Re}\sum_{\alpha^\prime \ne \alpha} A^\mu_{\alpha\alpha^\prime}(\vec{k}) 
     A^\nu_{\alpha^\prime\alpha}(\vec{k}) . $$
 
 The quantum metric can be connected current noise [(Neupert 2013)](https://link.aps.org/doi/10.1103/PhysRevB.87.245103) or to the linear dichroism in photoabsorption

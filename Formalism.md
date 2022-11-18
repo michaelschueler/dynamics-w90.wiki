@@ -18,9 +18,9 @@ The Wannier orbitals have the real-space representation $\phi_j(\mathbf{r} - \ma
 
 External electricmagnetic fields, described by the electric field $\mathbf{E}(t)$ and the vector potential $\mathbf{A}(t)$ (we use the dipole approximation here), couple to the dipole transition matrix elements. In the Wannier basis we define the cell-centered dipole elements are given by
 
-$$ {\mathbf{H}}_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle . $$
+$$ \mathbf{H}_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle . $$
 
-$$ \mathbf{D}_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle . $$
+$$ D^\mu_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle . $$
 
 The matrix elements $\langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle $ are directly available from \textsc{Wannier90}.
 

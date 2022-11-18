@@ -262,5 +262,5 @@ Taking the Wannier Hamiltonian as fixed input, the photoemission matrix element 
 
 $$    \phi_j(\mathbf{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\mathbf{r}}) \ , $$
 
-where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}})$ (we follow the conventions of \textsc{Wannier90}). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}}) \rightarrow Y_{\ell m}(\Omega_{\mathbf{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
+where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}})$ (we follow the conventions of Wannier90). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}}) \rightarrow Y_{\ell m}(\Omega_{\mathbf{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
 

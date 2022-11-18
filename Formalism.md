@@ -258,8 +258,9 @@ In summary, the following options and approximations for the calculation of the 
 | VG    | PW           | explictily in scatt. amplitude |
 | DG    | CW           | not in scatt. amplitude        |
 
-Taking the Wannier Hamiltonian as fixed input, the photoemission matrix element are determined by the Wannier orbitals $\phi_j(\vec{r})$. In dynamics-w90 we assume PWFs and represent the orbitals as by hyrodgen-like wave-functions:
+Taking the Wannier Hamiltonian as fixed input, the photoemission matrix element are determined by the Wannier orbitals $\phi_j(\mathbf{r})$. In dynamics-w90 we assume PWFs and represent the orbitals as by hyrodgen-like wave-functions:
 
-$$    \phi_j(\vec{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\vec{r}}) \ , $$
-where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\vec{r}})$ (we follow the conventions of \textsc{Wannier90}). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\vec{r}}) \rightarrow Y_{\ell m}(\Omega_{\vec{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
+$$    \phi_j(\mathbf{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\mathbf{r}}) \ , $$
+
+where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}})$ (we follow the conventions of \textsc{Wannier90}). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}}) \rightarrow Y_{\ell m}(\Omega_{\mathbf{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
 

@@ -222,7 +222,7 @@ $$    M_\alpha^\mathrm{VG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int
 
 in velocity gauge, and
 
-$$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi^*_{\mathbf{k},E}(\mathbf{r} + \mathbf{r}_j) \mathbf{e}\cdot \mathbf{r}
+$$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r} \chi_{\mathbf{k},E}^{*}(\mathbf{r} + \mathbf{r}_j) \mathbf{e}\cdot \mathbf{r}
     \phi_j(\mathbf{r}) + i \sum_{j} \mathbf{e} \cdot \nabla_{\mathbf{k}} C_{j\alpha}(\mathbf{k}) \int d \mathbf{r}\, \chi_{\mathbf{k},E}^{*}(\mathbf{r} + \mathbf{r}_j)
     \phi_j(\mathbf{r})  $$
 

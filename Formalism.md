@@ -139,7 +139,7 @@ assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}\_\
 
 $$ \tilde{\mathbf{D}}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}\_{j j^\prime, l l^\prime}(\mathbf{R}\_\parallel) . $$
 
-The advantage of this identification is that $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ in \textsc{Wannier90} format allows to directly use [postw90.x](http://www.wannier.org/ford/program/postw90.html) to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
+The advantage of this identification is that $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R})$ in \\mathbf{Wannier90} format allows to directly use [postw90.x](http://www.wannier.org/ford/program/postw90.html) to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
 
 ## Time-dependent dynamics ##
 
@@ -231,7 +231,7 @@ for the dipole gauge.
 
 So far we have not used any approximation (if the Wannier representation is accurate). As the first simplification we ignore the second term in the matrix elements in dipole gauge, corresponding to the atom-centered approximation (ACA). Note the existence of this term has been overlooked in most of the literature until the modern theory of polarization provided the complete picture of dipole moments in solids. Nevertheless, the ACA is a good approximation in many systems, in particular in the typical case where the ARPES signal at specific momenta can be associated to a single atomic site within the unit cell.  
 
-The second major approximation concerns the final states. In \textsc{dynamics-w90} we approximate them either by damped plane waves (PWs) or as Coulomb waves (CWs) scattered from each atom separately:
+The second major approximation concerns the final states. In dynamics-w90 we approximate them either by damped plane waves (PWs) or as Coulomb waves (CWs) scattered from each atom separately:
  
 $$    \chi_{\mathbf{k},E}(\mathbf{r}) = 4\pi e^{\lambda z}\sum_{l m} i^l e^{i \sigma_l} \xi_{l}(p r) Y_{lm}(\Omega_{\mathbf{r}})Y_{l m}^{*}(\Omega_{\mathbf{p}}) . $$
 
@@ -264,3 +264,14 @@ $$    \phi_j(\mathbf{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\mathbf
 
 where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}})$ (we follow the conventions of Wannier90). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}}) \rightarrow Y_{\ell m}(\Omega_{\mathbf{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
 
+### Numerical details ###
+
+For further simplifications we assume PWFs, allowing us to factorize the Wannier functions into radial and angular part: 
+
+$$    \phi_j(\vec{r}) = R_j(r) X_{\ell_j m_j}(\Omega_{\vec{r}}) = R_j(r) \sum_{q=-m_j,m_j} A_{m_j q}Y_{\ell_j q}(\Omega_{\vec{r}}) $$
+
+Here, $A_{m_j q}$ are the coefficients transforming real to complex spherical harmonics. We can use the angular-momentum algebra to explictly evaluate the angular integrals. To this end insert the expansion
+
+$$    e^{\lambda z} R_j(r) Y_{\ell_j q}(\Omega_{\vec{r}})  = \sum_{k\ge 0} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\vec{r}}) $$$
+
+into the definition of the scattering amplitude. The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by high-order Lebedev quadrature. As the next step we apply the light-matter coupling operator $\hat{\vec{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$.

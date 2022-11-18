@@ -115,16 +115,16 @@ This decompositions ensures that each crystal plane labeled by $l$ is equivalent
 
 The Wannier Hamiltonian is obtained from modifying the Fourier transformation. Due to translational invariance of the bulk Hamiltonian, the hopping matrix elements obey
 
-$$ T^\mathrm{bulk}_{jj^\prime}(\mathbf{R})\equiv \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle = \langle j 0 | \hat{H} | j^\prime \mathbf{R}_\parallel + (l^\prime - l)\mathbf{c}\rangle = \langle j 0 + l \mathbf{c} | \hat{H} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle \equiv T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) .  $$
+$$ T_{jj^\prime}^\mathrm{bulk}(\mathbf{R})\equiv \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle = \langle j 0 | \hat{H} | j^\prime \mathbf{R}_\parallel + (l^\prime - l)\mathbf{c}\rangle = \langle j 0 + l \mathbf{c} | \hat{H} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle \equiv T_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}_\parallel) .  $$
 
 Keeping the layer indices $l, l^\prime$ explictly, the Fourier transform is then modified as
 
- $$ H^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{k}_\parallel) = \sum_{\mathbf{R}_\parallel} e^{i \mathbf{k}_\parallel \cdot \mathbf{R}_\parallel} T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) .
+ $$ H_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{k}_\parallel) = \sum_{\mathbf{R}_\parallel} e^{i \mathbf{k}_\parallel \cdot \mathbf{R}_\parallel} T_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}_\parallel) .
  $$
 
 The dipole matrix elements are treated in an analogous fashion. For the slab we construct
 
-  $$  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel)  &\equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ &= \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
+  $$  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel)  \equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ = \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
 
 where $\mathbf{U}$ denotes a rotation matrix that transforms the cartesian coordinates to the reference frame where new $z$ axis is equivalent to the out-of-plane direction $\mathbf{c}$. The explicit definition reads
 

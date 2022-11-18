@@ -115,16 +115,16 @@ This decompositions ensures that each crystal plane labeled by $l$ is equivalent
 
 The Wannier Hamiltonian is obtained from modifying the Fourier transformation. Due to translational invariance of the bulk Hamiltonian, the hopping matrix elements obey
 
-$$ T_{jj^\prime}^\mathrm{bulk}(\mathbf{R})\equiv \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle = \langle j 0 | \hat{H} | j^\prime \mathbf{R}_\parallel + (l^\prime - l)\mathbf{c}\rangle = \langle j 0 + l \mathbf{c} | \hat{H} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle \equiv T_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}_\parallel) .  $$
+$$ T_{jj^\prime}^\mathrm{bulk}(\mathbf{R})\equiv \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle = \langle j 0 | \hat{H} | j^\prime \mathbf{R}\_\parallel + (l^\prime - l)\mathbf{c}\rangle = \langle j 0 + l \mathbf{c} | \hat{H} |j^\prime \mathbf{R}\_\parallel + l^\prime\mathbf{c}\rangle \equiv T_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}\_\parallel) .  $$
 
 Keeping the layer indices $l, l^\prime$ explictly, the Fourier transform is then modified as
 
  $$ H_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{k}\_\parallel) = \sum_{\mathbf{R}\_\parallel} e^{i \mathbf{k}\_\parallel \cdot \mathbf{R}\_\parallel} T_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}_\parallel) .
  $$
 
-The dipole matrix elements are treated in an analogous fashion. For the slab we construct
+The dipole matrix elements (using vector notation here) are treated in an analogous fashion. For the slab we construct
 
-  $$  \mathbf{D}\_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}\_\parallel)  \equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ = \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
+  $$  \mathbf{D}\_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}\_\parallel)  \equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}\_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}\_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}\_\parallel,0} \nonumber  \\ = \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}\_\parallel,0} \right] \ , $$
 
 
 where $\mathbf{U}$ denotes a rotation matrix that transforms the cartesian coordinates to the reference frame where new $z$ axis is equivalent to the out-of-plane direction $\mathbf{c}$. The explicit definition reads
@@ -136,7 +136,7 @@ $$ \tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R}) \equiv  T^\mathrm{slab}_{j j
  
 assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}_\parallel$. Similarly, we can identify effect bulk dipole matrix elements as
 
-$$ \tilde{\mathbf{D}}^\mathrm{bulk}_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) . $$
+$$ \tilde{\mathbf{D}}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}\_{j j^\prime, l l^\prime}(\mathbf{R}\_\parallel) . $$
 
 The advantage of this identification is that $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ in \textsc{Wannier90} format allows to directly use \textsc{postw90.x} to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
 

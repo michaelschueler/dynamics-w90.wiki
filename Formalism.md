@@ -205,15 +205,15 @@ The intensity of angle-resolved photoemission spectroscopy (ARPES) is described 
 
  $$   I(\mathbf{k},E) = \sum_{\alpha} f_{\alpha}(\mathbf{k}) |M_\alpha(\mathbf{k},E)|^2 \delta(\varepsilon_\alpha(\mathbf{k}) + \omega - E) . $$
 
-Here, the energy of the photoelectron (final-state energy) is denoted by $E$, while $\omega$ stands for the photon energy. Consistent with the geometry of ARPES experiments, we assume a two-dimensional system or a slab here ($\mathbf{k}$ denotes the momentum parallel to the surface).
+Here, the energy of the photoelectron (final-state energy) is denoted by $E$, while $\omega$ stands for the photon energy. Consistent with the geometry of ARPES experiments, we assume a two-dimensional system or a slab here ( $\mathbf{k}$ denotes the momentum parallel to the surface).
 
 Besides the band structure $\varepsilon_\alpha(\mathbf{k})$, the central ingredient to compute ARPES is the photoemission matrix element $M_\alpha(\mathbf{k},E)$, defined as
 
 $$    M_\alpha(\mathbf{k},E) = \langle \chi_{\mathbf{k},E} | \mathbf{e}\cdot \hat{\mathbf{O}} | \psi_{\mathbf{k}\alpha}\rangle .   $$
 
-The dipole operator $\hat{\mathbf{O}}$ can be treated either in velocity gauge $\hat{\mathbf{O}} = \hat{\mathbf{p}}$ or in dipole gauge $\hat{\mathbf{O}} = \hat{\mathbf{r}}$. The final state is denoted by $|\chi_{\mathbf{k},E}\rangle$. For convenience we also introduce the cell-periodic final state $|\tilde{\chi}_{\mathbf{k},E}\rangle$. The dipole gauge involves a sublety: the ill-definedness of the position operator $\hat{\mathbf{r}}$ in the Bloch basis. The modern theory of polarization~\cite{resta_quantum-mechanical_1998} solves this problem and provides a rigorous definition of the matrix elements in the language of Berry connections. Adopting the results from Resta~\cite{resta_quantum-mechanical_1998}, the photoemission matrix element in dipole gauge can be expressed as
+The dipole operator $\hat{\mathbf{O}}$ can be treated either in velocity gauge $\hat{\mathbf{O}} = \hat{\mathbf{p}}$ or in dipole gauge $\hat{\mathbf{O}} = \hat{\mathbf{r}}$. The final state is denoted by $|\chi_{\mathbf{k},E}\rangle$. For convenience we also introduce the cell-periodic final state $|\tilde{\chi}_{\mathbf{k},E}\rangle$. The dipole gauge involves a sublety: the ill-definedness of the position operator $\hat{\mathbf{r}}$ in the Bloch basis. The modern theory of polarization [(Resta 1998)](resta_quantum-mechanical_1998) solves this problem and provides a rigorous definition of the matrix elements in the language of Berry connections. Adopting the results from [Resta](resta_quantum-mechanical_1998), the photoemission matrix element in dipole gauge can be expressed as
 
-$$     M_\alpha^\mathrm{DG}(\mathbf{k},E) = i  \mathbf{e} \cdot \langle \tilde{\chi}_{\mathbf{k},E} | \nabla_{\mathbf{k}} u_{\mathbf{k}\alpha}\rangle . $$
+$$     M_{\alpha}^\mathrm{DG}(\mathbf{k},E) = i  \mathbf{e} \cdot \langle \tilde{\chi}\_{\mathbf{k},E} | \nabla_{\mathbf{k}} u_{\mathbf{k}\alpha}\rangle . $$
 
 In dynamics-w90 we compute the matrix elements directly from the Wannier representation of the Bloch-wave functions. Exploiting the out-of-plane momentum conservation, one finds 
 

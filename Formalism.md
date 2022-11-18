@@ -7,12 +7,12 @@ $$ |\psi_{\mathbf{k}\alpha}\rangle = \frac{1}{\sqrt{N}}\sum_{\mathbf{R},j} e^{i 
 
 Here, $|j\mathbf{R}\rangle$ denote the Wannier orbitals with orbital (and sublattice-site) index $j$ localized at lattice site $\mathbf{R}$. We employ the supercell normalization, where the unit cell is repeated $N$ times. The coefficients $C_{j\alpha}(\mathbf{k})$ are the eigenvectors of the Wannier Hamiltonian
 
-$$ H_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle . $$
+$$ H_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \\mathbf{H} | j^\prime \mathbf{R}\rangle . $$
 
 We use the phase convention consistent with Wannier90.
 
 The Wannier orbitals have the real-space representation $\phi_j(\mathbf{r} - \mathbf{R} - \mathbf{r}_j) = \langle \mathbf{r}| j \mathbf{R} \rangle$, where $\mathbf{r}_j$ is the position of orbital $j$ within the unit cell. Typically one would use maximally-localized Wannier functions (MLWFs) for a compact Hamiltonian. This procedure optimizes the Wannier orbitals $\phi_j(\mathbf{r})$ as well as the Wannier centers $\mathbf{r}_j$ to minimize the real-space spread 
-[(Pizzi 2020)](https://doi.org/10.1088\%2F1361-648x\%2Fab51ff). For computing matrix elements beyond the capability of Wannier90 -- such as photoemission matrix elements -- the explicit real-space dependence of $\phi_j(\mathbf{r})$ is required. In this case skipping the localization and using projective Wannier functions (PWFs) is a more convenient approach. PWFs have the advantage that their orbital character is exactly given by the initial projections defined in the Wannier90 input. 
+[(Pizzi 2020)](https://doi.org/10.1088\%2F1361-648x\%2Fab51ff). For computing matrix elements beyond the capability of Wannier90 -- such as photoemission matrix elements -- the explicit real-space dependence of $\phi_j(\mathbf{r})$ is required. In this case skipping the localization and using projective Wannier functions (PWFs) is a more convenient approach. PWFs have the advantage t\mathbf their orbital character is exactly given by the initial projections defined in the Wannier90 input. 
 
 ## Berry connection and light-matter coupling ##
 
@@ -84,7 +84,7 @@ The quantum metric can be connected current noise [(Neupert 2013)](https://link.
 
 ### Orbital angular momentum  ###
 
-The modern theory of orbiral magnetization provides a Berry-phase interpretation of orbital angular momentum (OAM) of Bloch states and the associated magnetic moment [(Resta 2010)](https://doi.org/10.1088/0953-8984/22/12/123201). Starting from a wave-packet picture, [Chang and Niu](https://link.aps.org/doi/10.1103/PhysRevB.53.7010) showed that the OAM of the Bloch state $|u_{\mathbf{k}\alpha}\rangle$ can be obtained from
+The modern theory of orbiral magnetization provides a Berry-phase interpretation of orbital angular momentum (OAM) of Bloch states and the associated magnetic moment [(Resta 2010)](https://doi.org/10.1088/0953-8984/22/12/123201). Starting from a wave-packet picture, [Chang and Niu](https://link.aps.org/doi/10.1103/PhysRevB.53.7010) showed t\mathbf the OAM of the Bloch state $|u_{\mathbf{k}\alpha}\rangle$ can be obtained from
 
 $$L_{\alpha}^\mu(\mathbf{k}) = i \epsilon_{\mu \nu \gamma} \langle \partial_\nu u_{\mathbf{k}\alpha}| H(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k}) | \partial_{\gamma} u_{\mathbf{k}\alpha}\rangle . $$
 
@@ -97,9 +97,9 @@ The OAM and the Berry curvature are thus very similar share the identical transf
 
 ### Spin extensions ###
 
-In systems with spin-orbit coupling (SOC) external fields can induce a spin response, such as the spin-Hall effect. In dynamics-w90 we treat the full non-collinear spin texture by constructing the Wannier Hamiltonian in spin space. The eigenvector of band $\alpha$ are then to be understood to carry an explicit spin index: $C_{j\alpha}(\vec{k})\rightarrow C_{j\sigma\alpha}(\vec{k})$. To compute spin-resolved quantities, we define the spin Berry connection
+In systems with spin-orbit coupling (SOC) external fields can induce a spin response, such as the spin-Hall effect. In dynamics-w90 we treat the full non-collinear spin texture by constructing the Wannier Hamiltonian in spin space. The eigenvector of band $\alpha$ are then to be understood to carry an explicit spin index: $C_{j\alpha}(\mathbf{k})\rightarrow C_{j\sigma\alpha}(\mathbf{k})$. To compute spin-resolved quantities, we define the spin Berry connection
 
-$$A^{\mu\gamma}_{\alpha\alpha^\prime}(\vec{k}) = i \langle u_{\vec{k}\alpha}| s^\gamma | \partial_\mu u_{\vec{k}\alpha} \rangle ,$$
+$$A_{\alpha\alpha^\prime}^{\mu\gamma}(\mathbf{k}) = i \langle u_{\mathbf{k}\alpha}| s^{\gamma} | \partial_\mu u_{\mathbf{k}\alpha} \rangle ,$$
 
 where $s^\gamma$ denote the Pauli matrices with $\gamma=x,y,z$. The expression for the spin Berry connection is evaluated from the straightforward generalization
 

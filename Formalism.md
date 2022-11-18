@@ -142,13 +142,13 @@ The advantage of this identification is that $\tilde{T}^\mathrm{bulk}\_{m m^\pri
 
 ## Time-dependent dynamics ##
 
-Having defined the Hamiltonian in the presence of external electromagnetic fields, we can investigate the real-time dynamics of solids described by the Wannier basis. In dynamics-w90 we solve either the free time evolution or the equation of motion including phenomenological dissipation and decoherence. Starting from the single-particle density matrix in thermal equilibrium, $\rho_{\alpha\alpha^\prime}(\vec{k},t) = f_\alpha(\vec{k}) \delta_{\alpha \alpha^\prime}$ we solve
+Having defined the Hamiltonian in the presence of external electromagnetic fields, we can investigate the real-time dynamics of solids described by the Wannier basis. In dynamics-w90 we solve either the free time evolution or the equation of motion including phenomenological dissipation and decoherence. Starting from the single-particle density matrix in thermal equilibrium, $\rho_{\alpha\alpha^\prime}(\mathbf{k},t) = f_\alpha(\mathbf{k}) \delta_{\alpha \alpha^\prime}$ we solve
 
-$$    \frac{d}{dt}\rho(\vec{k},t) = -i [H(\vec{k},t) \rho(\vec{k},t)] + D[\rho(\vec{k},t)] \ , $$
+$$    \frac{d}{dt}\rho(\mathbf{k},t) = -i [H(\mathbf{k},t) \rho(\mathbf{k},t)] + D[\rho(\mathbf{k},t)] \ , $$
 
 where the last term accounts for the dissipation. For fully coherent evolution, $D[\rho] = 0$, the density matrix is propagated as
    
-   $$ \rho(\vec{k},t + \Delta t) = U(\vec{k},t+\Delta t, t) \rho(\vec{k},t) U^\dagger(\vec{k},t+\Delta t, t) , $$
+   $$ \rho(\mathbf{k},t + \Delta t) = U(\mathbf{k},t+\Delta t, t) \rho(\mathbf{k},t) U^\dagger(\mathbf{k},t+\Delta t, t) , $$
 
 where $U(\mathbf{k},t+\Delta t, t)$ is the time-evolution operator for time step $\Delta t$. We use the 4th order commutator-free method from [Alvermann 2011](alvermann_high-order_2011) and explict matrix exponentials to construct the time-evolution operator.
 
@@ -157,46 +157,46 @@ Dissipation effects are captured by the scattering term
 $$    D[\rho(\mathbf{k},t)] = \frac{\rho(\mathbf{k},t) - \rho_\mathrm{eq}(\mathbf{k},t)}{T_1} 
     + \left(\frac{1}{T_1} - \frac{1}{T_2}\right) \rho_\mathrm{off}(\mathbf{k},t) . $$
 
-The relaxation and decoherence is defined with respect to the instantaneous Hamiltonian $H(\vec{k},t)$, which defines the Houston basis.
+The relaxation and decoherence is defined with respect to the instantaneous Hamiltonian $H(\mathbf{k},t)$, which defines the Houston basis.
 In the current implementation the instantaneous equilibrium is determined by the temperature as the initial state. The matrix  
 $\rho_\mathrm{off}(\mathbf{k},t)$ is a purely off-diagonal matrix in the Houston basis.
 %
 In the ultrafast regime the Houston basis has proven to be advantagous over other schemes to incorporate phenomenological dissipation~\cite{sato_microscopic_2019-1} since spurious effects such as an unphysical persistent current can be avoided. 
 
-Besides the time-dependent band occupations $p_\alpha(\vec{k},t) = \rho_{\alpha\alpha^\prime}(\vec{k},t)$, the induced charge current $J_\mu(t)$ is an important obserable. 
+Besides the time-dependent band occupations $p_\alpha(\mathbf{k},t) = \rho_{\alpha\alpha^\prime}(\mathbf{k},t)$, the induced charge current $J_\mu(t)$ is an important obserable. 
 %
-The charge current  is derived from the functional derivative $\hat{J}^\mu\_{\vec{k}} = -\delta H(\vec{k}) / \delta A^\mu$. One obtains two contributions for the total current,
+The charge current  is derived from the functional derivative $\hat{J}^\mu\_{\mathbf{k}} = -\delta H(\mathbf{k}) / \delta A^\mu$. One obtains two contributions for the total current,
 
-$$    J_\mu(t) = \frac{1}{N}\sum_{\vec{k}} \langle\hat{J}^\mu\_{\vec{k}} \rangle \equiv J^\mathrm{p}\_\mu(t) + J^\mathrm{dia}\_\mu(t) , $$
+$$    J_\mu(t) = \frac{1}{N}\sum_{\mathbf{k}} \langle\hat{J}^\mu\_{\mathbf{k}} \rangle \equiv J^\mathrm{p}\_\mu(t) + J^\mathrm{dia}\_\mu(t) , $$
 
 known as the paramagnetic ($J^\mathrm{p}_\mu(t)$) and diamagnetic ($J^\mathrm{dia}_\mu(t)$) current. The individual currents are defined as
 
-$$    J^\mathrm{p}\_\mu(t) = \frac{q}{N}\sum_{\vec{k}}\sum_{\alpha\alpha^\prime} v^\mu_{\alpha\alpha^\prime}(\vec{k})\rho_{\alpha^\prime\alpha}(\vec{k},t) \quad , \quad J^\mathrm{dia}\_\mu(t) = -\frac{q^2}{N}\sum_{\vec{k}}\sum_{\alpha} \rho_{\alpha\alpha}(\vec{k},t) . $$
+$$    J^\mathrm{p}\_\mu(t) = \frac{q}{N}\sum_{\mathbf{k}}\sum_{\alpha\alpha^\prime} v^\mu_{\alpha\alpha^\prime}(\mathbf{k})\rho_{\alpha^\prime\alpha}(\mathbf{k},t) \quad , \quad J^\mathrm{dia}\_\mu(t) = -\frac{q^2}{N}\sum_{\mathbf{k}}\sum_{\alpha} \rho_{\alpha\alpha}(\mathbf{k},t) . $$
 
 Due to the coupling to the velocity matrix elements, the minimal-coupling scheme in the band basis is known as velocity gauge (VG). The velocity gauge has the advantage that inter-band and intra-band contributions to both the photoexcitions and the current can be separated directly. Furthermore, the time-dependent density matrix allows to extract occupations and coherences with respect to the equilibrium bands. The major disavantage of the velocity gauge is its broken gauge invariance upon truncating the band (or Wannier function) space. In particular, the Thomas-Reiche-Kuhn (TRK) sum rule -- derived from requiring zero DC current for a band insulator at zero temperature -- is violated due to an imbalance of paramagnetic and diamagnetic current. As detailed in [(Schüler 2021)](https://link.aps.org/doi/10.1103/PhysRevB.103.155409), there is spurious behavior in the imaginary part of the optical conductivity and a corresponding Drude peak even for insulating systems. 
 
-This spurious behavior can be cured by a gauge-invariant formulation in the Wannier basis. An efficient route to accomplish this goal is to generalize the Peierls substitution often used for empirical tight-binding models. Expressing the time-dependent Hamiltonian in terms of the gauge-invariant momentum $\vec{k} - q\vec{A}(t)$, one obtains in the Wannier basis:
+This spurious behavior can be cured by a gauge-invariant formulation in the Wannier basis. An efficient route to accomplish this goal is to generalize the Peierls substitution often used for empirical tight-binding models. Expressing the time-dependent Hamiltonian in terms of the gauge-invariant momentum $\mathbf{k} - q\mathbf{A}(t)$, one obtains in the Wannier basis:
 
-$$    H^{\mathrm{DG}}_{jj^\prime}(\vec{k},t) = H_{jj^\prime}(\vec{k} - q\vec{A}(t)) - q\vec{E}(t)\cdot \vec{D}_{jj^\prime}(\vec{k} - q \vec{A}(t)) . $$
+$$    H_{jj^\prime}^{\mathrm{DG}}(\mathbf{k},t) = H_{jj^\prime}(\mathbf{k} - q\mathbf{A}(t)) - q\mathbf{E}(t)\cdot \mathbf{D}_{jj^\prime}(\mathbf{k} - q \mathbf{A}(t)) . $$
 
-Due to the coupling of the electric field $\vec{E}(t)$ to the dipole matrix elements this Hamiltonian is known as the dipole gauge (DG). 
+Due to the coupling of the electric field $\mathbf{E}(t)$ to the dipole matrix elements this Hamiltonian is known as the dipole gauge (DG). 
 
 The time-dependent charge current is obtained in an analogous fashion. One finds two contributions $J_\mu(t) = J^\mathrm{grad}_\mu(t) + J^\mathrm{dip}_\mu(t)$, where
 
-$$    J^\mathrm{grad}_\mu(t) = \frac{q}{N}\sum_{\vec{k}} \sum_{j j^\prime} \left(\partial_\mu H^{\mathrm{DG}}_{jj^\prime}(\vec{k},t)\right) \rho^\mathrm{DG}_{j^\prime j}(\vec{k},t) $$
+$$    J_{\mu}^\mathrm{grad}(t) = \frac{q}{N}\sum_{\mathbf{k}} \sum_{j j^\prime} \left(\partial_\mu H^{\mathrm{DG}}_{jj^\prime}(\mathbf{k},t)\right) \rho^\mathrm{DG}_{j^\prime j}(\mathbf{k},t) $$
 
 is the current associated to the momentum derivative of the Hamiltonian, while
 
-$$    J^\mathrm{dip}_\mu(t) = \frac{d}{dt} P_\mu(t) \quad , \quad P_\mu(t) =  \frac{q}{N}\sum_{\vec{k}} \sum_{j j^\prime} 
-    D^\mu_{j j^\prime}(\vec{k}-q \vec{A}(t)) \rho^\mathrm{DG}_{j^\prime j}(\vec{k},t) $$
+$$    J_{\mu}^\mathrm{dip}(t) = \frac{d}{dt} P_\mu(t) \quad , \quad P_\mu(t) =  \frac{q}{N}\sum_{\mathbf{k}} \sum_{j j^\prime} 
+    D^\mu_{j j^\prime}(\mathbf{k}-q \mathbf{A}(t)) \rho^\mathrm{DG}_{j^\prime j}(\mathbf{k},t) $$
 
 is the current generated by the temperoral variation of the dipole moment $P_\mu(t)$.
 
-Note that introducing the gauge-invariant momentum $\vec{k}\rightarrow \vec{k}-q\vec{A}(t)$ corresponds to a gauge transformation of the underlying Wannier functions. For this reason, the density matrix obtained from the equation of motion in dipole gauge is different from the velocity gauge. In particular, the population 
+Note that introducing the gauge-invariant momentum $\mathbf{k}\rightarrow \mathbf{k}-q\mathbf{A}(t)$ corresponds to a gauge transformation of the underlying Wannier functions. For this reason, the density matrix obtained from the equation of motion in dipole gauge is different from the velocity gauge. In particular, the population 
 
-$$ p^\mathrm{DG}_\alpha(\vec{k},t)= \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k}) \rho_{j j^\prime}^\mathrm{DG}(\mathbf{k},t) C_{j^\prime \alpha}(\mathbf{k}) $$
+$$ p_{\alpha}^\mathrm{DG}(\mathbf{k},t)= \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k}) \rho_{j j^\prime}^\mathrm{DG}(\mathbf{k},t) C_{j^\prime \alpha}(\mathbf{k}) $$
 
-can not be interpreted as the occupation of the equilbrium state $|\psi_{\vec{k}\alpha}\rangle$ as long as the field is nonzero.
+can not be interpreted as the occupation of the equilbrium state $|\psi_{\mathbf{k}\alpha}\rangle$ as long as the field is nonzero.
 
 
 ## Photoemission ##

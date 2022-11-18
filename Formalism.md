@@ -32,7 +32,7 @@ In Wannier representation the Berry connection is computed as
 
 $$ A^{\mu}_{\alpha \alpha^\prime}(\mathbf{k}) = [\mathbf{C}^\dagger(\mathbf{k})\mathbf{D}^\mu(\mathbf{k})\mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}
     + i[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})  ]_{\alpha\alpha^\prime} ,$$
-    s
+    
 where $\mu$ denote the cartesian directions and where we used compact matrix notation $[\mathbf{C}(\mathbf{k})]_{j\alpha} = C_{j\alpha}(\mathbf{k})$. Following Yates et al.~\cite{yates_spectral_2007}, the second term is calculated from perturbation theory. For non-degenerate bands one finds 
 
 $$ [\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime} = 

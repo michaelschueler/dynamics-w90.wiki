@@ -124,11 +124,8 @@ Keeping the layer indices $l, l^\prime$ explictly, the Fourier transform is then
 
 The dipole matrix elements are treated in an analogous fashion. For the slab we construct
 
-  $$  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel)  \equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ = \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
+  $$  \mathbf{D}_{j j^\prime, l l^\prime}^\mathrm{slab}(\mathbf{R}\_\parallel)  \equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ = \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
 
-\begin{equation}
-	\mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) 
-\end{equation}
 
 where $\mathbf{U}$ denotes a rotation matrix that transforms the cartesian coordinates to the reference frame where new $z$ axis is equivalent to the out-of-plane direction $\mathbf{c}$. The explicit definition reads
 

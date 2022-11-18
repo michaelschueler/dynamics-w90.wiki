@@ -246,8 +246,8 @@ $$    M_\alpha^\mathrm{VG,DG}(\mathbf{k},E) = 4\pi \sum_{j} C_{j\alpha}(\mathbf{
 
 where $F_{lm}^\mathrm{VG,DG}(p)$ is the atomic scattering amplitude:
 
-$$     F_{lm}^\mathrm{VG,DG}(p) = \int d \mathbf{r}\, Y_{lm}^{*}(\Omega_{\mathbf{r}}) \xi_l(pr) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}}^\mathrm{VG,DG} \phi_j(\mathbf{r}). $$
+$$     F_{lm}^\mathrm{VG,DG}(p) = \int d \mathbf{r}\ Y_{lm}^{*}(\Omega_{\mathbf{r}}) \xi_l(pr) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}}^\mathrm{VG,DG} \phi_j(\mathbf{r}). $$
 
-If the exponential decay term $e^{\lambda z}$ does not change much over the extend of the orbital $\phi_j(\mathbf{r})$, one can employ the commonly used approximation of neglecting it in the scattering amplitude $F^\mathrm{VG,DG}_{lm}(p)$. In this case, the finite escape depth of the photoelectrons is entering only the matrix elements $M_\alpha^\mathrm{VG,DG}(\mathbf{k},E)$, where the contribution of each orbital is suppressed by the factor $e^{\lambda z_j}$ with $z_j$ denoting the $z$ coordinate of the Wannier center $\mathbf{r}_j$.
+If the exponential decay term $e^{\lambda z}$ does not change much over the extend of the orbital $\phi_j(\mathbf{r})$, one can employ the commonly used approximation of neglecting it in the scattering amplitude $F_{lm}^\mathrm{VG,DG}(p)$. In this case, the finite escape depth of the photoelectrons is entering only the matrix elements $M_{\alpha}^\mathrm{VG,DG}(\mathbf{k},E)$, where the contribution of each orbital is suppressed by the factor $e^{\lambda z_j}$ with $z_j$ denoting the $z$ coordinate of the Wannier center $\mathbf{r}_j$.
 
 In summary, the following options and approximations for the calculation of the photoemission matrix elements are available in dynamics-w90:

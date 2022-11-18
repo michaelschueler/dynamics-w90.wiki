@@ -30,13 +30,11 @@ where $|u_{\mathbf{k}\alpha}\rangle$ denotes the cell-periodic part of the Bloch
 
 In Wannier representation the Berry connection is computed as 
 
-$$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = \left[\mathbf{C}^\dagger(\mathbf{k})\mathbf{D}^\mu(\mathbf{k})\mathbf{C}(\mathbf{k}) \right]_{\alpha\alpha^\prime}
-    + i\left[\mathbf{C}^\dagger(\mathbf{k}) \partial_{\mu} \mathbf{C}(\mathbf{k})  \right]_{\alpha\alpha^\prime} , $$
+$$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = \sum_{j j^\prime} C^*_{j\alpha}(\mathbf{k}) \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
     
-where we used compact matrix notation $[\mathbf{C}(\mathbf{k})]_{j\alpha} = C_{j\alpha}(\mathbf{k})$. Following [Yates et al.](yates_spectral_2007), the second term is calculated from perturbation theory. For non-degenerate bands one finds 
+The second term describes the gauge-dependent derivative of the eigenvectors. Following [Yates et al.](yates_spectral_2007), the derivative is calculated from perturbation theory. For non-degenerate bands one finds 
 
-$$ [\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime} = 
-    \frac{[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{H}(\mathbf{k}) \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}}{\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})} .  $$
+$$ \sum_{j j^\prime} C^*_{j\alpha}(\mathbf{k})\partial_\mu  C_{j^\prime \alpha^\prime}(\mathbf{k}) = \frac{1}{\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})}  $$
 
 Here, $\mathbf{H}(\mathbf{k})$ is the Wannier Hamiltonian. The expression for the degenerate case is analogous.
 

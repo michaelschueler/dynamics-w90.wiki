@@ -18,13 +18,13 @@ The Wannier orbitals have the real-space representation $\phi_j(\mathbf{r} - \ma
 
 External electricmagnetic fields, described by the electric field $\mathbf{E}(t)$ and the vector potential $\mathbf{A}(t)$ (we use the dipole approximation here), couple to the dipole transition matrix elements. In the Wannier basis we define the cell-centered dipole elements are given by
 
-$$ {\bf D}^\mu_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle , $$
+$$ {\bf D}^\mu_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle . $$
 
-where $\mu=x,y,z$ labels the cartesian directions. The matrix elements $\langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle $ are directly available from \textsc{Wannier90}.
+The matrix elements $\langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle $ are directly available from \textsc{Wannier90}.
 
 Apart from the orbital transitions governed by the dipole matrix elements, the motion of Wannier centeres as a function of $\mathbf{k}$ gives rise to another transition matrix element. Both effects are captured on equal footing by introducting the Berry connection
 
-$$ \mathbf{A}_{\alpha\alpha^\prime}(\mathbf{k}) = i \langle u_{\mathbf{k}\alpha^\prime} | \nabla_{\mathbf{k}} u_{\mathbf{k}\alpha^\prime} \rangle ,  $$
+$$ {\bf A}_{\alpha\alpha^\prime}(\mathbf{k}) = i \langle u_{{\bf k}\alpha} | \nabla_{{\bf k}} u_{{\bf k}\alpha^\prime} \rangle ,  $$
 
 where $|u_{\mathbf{k}\alpha}\rangle$ denotes the cell-periodic part of the Bloch wave-function. As shown by [Resta](https://link.aps.org/doi/10.1103/PhysRevLett.80.1800), the off-diagonal elements of the Berry connection can directly be interpreted as dipole matrix elements with respect to the Bloch states: $\langle \psi_{\mathbf{k}\alpha} | \mathbf{r} | \psi_{\mathbf{k}\alpha^\prime} \rangle =  \mathbf{A}_{\alpha \alpha^\prime}(\mathbf{k})$.
 

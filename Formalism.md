@@ -16,6 +16,40 @@ The Wannier orbitals have the real-space representation $\phi_j(\mathbf{r} - \ma
 
 ## Berry connection and light-matter coupling ##
 
+External electricmagnetic fields, described by the electric field $\mathbf{E}(t)$ and the vector potential $\mathbf{A}(t)$ (we use the dipole approximation here), couple to the dipole transition matrix elements. In the Wannier basis we define the cell-centered dipole elements are given by
+
+$$ \mathbf{D}_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle . $$
+
+The matrix elements $\langle j 0 | \mathbf{r} | j^\prime \mathbf{R}\rangle $ are directly available from \textsc{Wannier90}.
+
+Apart from the orbital transitions governed by the dipole matrix elements, the motion of Wannier centeres as a function of $\mathbf{k}$ gives rise to another transition matrix element. Both effects are captured on equal footing by introducting the Berry connection
+
+$$ \mathbf{A}_{\alpha \alpha^\prime}(\mathbf{k}) = i \langle u_{\mathbf{k}\alpha} | \nabla_{\mathbf{k}} u_{\mathbf{k}\alpha^\prime} \rangle ,  $$
+
+where $|u_{\mathbf{k}\alpha}\rangle$ denotes the cell-periodic part of the Bloch wave-function. As shown by [Resta](https://link.aps.org/doi/10.1103/PhysRevLett.80.1800), the off-diagonal elements of the Berry connection can directly be interpreted as dipole matrix elements with respect to the Bloch states: $\langle \psi_{\mathbf{k}\alpha} | \mathbf{r} | \psi_{\mathbf{k}\alpha^\prime} \rangle =  \mathbf{A}_{\alpha \alpha^\prime}(\mathbf{k})$.
+
+In Wannier representation the Berry connection is computed as 
+
+$$ A^{\mu}_{\alpha \alpha^\prime}(\mathbf{k}) = [\mathbf{C}^\dagger(\mathbf{k})\mathbf{D}^\mu(\mathbf{k})\mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}
+    + i[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})  ]_{\alpha\alpha^\prime} ,$$
+    s
+where $\mu$ denote the cartesian directions and where we used compact matrix notation $[\mathbf{C}(\mathbf{k})]_{j\alpha} = C_{j\alpha}(\mathbf{k})$. Following Yates et al.~\cite{yates_spectral_2007}, the second term is calculated from perturbation theory. For non-degenerate bands one finds 
+
+$$ [\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime} = 
+    \frac{[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{H}(\mathbf{k}) \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}}{\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})} .  $$
+
+Here, $\mathbf{H}(\mathbf{k})$ is the Wannier Hamiltonian. The expression for the degenerate case is analogous.
+
+The Berry connection directly define the light-matter coupling in the minimal coupling scheme. In a (finite) band basis spanned by the Wannier functions, the time-dependent Hamiltonian becomes
+
+$$ H_{\alpha\alpha^\prime}(\mathbf{k},t) = \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime} - \frac{q}{m} \mathbf{A}(t)\cdot\mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) + \frac{q^2\mathbf{A}(t)^2}{2m}\delta_{\alpha\alpha^\prime} \ . $$
+
+Here, the vector potential couples to the velocity matrix elements $\mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \langle \psi_{\mathbf{k}\alpha} | \hat{\mathbf{p}} | \psi_{\mathbf{k}\alpha^\prime}\rangle$. The velocity matrix elements can be expressed in terms of the Berry connections via
+
+$$ \mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \nabla_{\mathbf{k}}\varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
+    -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) \mathbf{A}_{\alpha\alpha^\prime}(\mathbf{k}) . $$
+
+
 ## Berry-phase quantities ## 
 
 ## Slab construction ##

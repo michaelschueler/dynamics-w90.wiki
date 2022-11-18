@@ -183,7 +183,7 @@ Due to the coupling of the electric field $\mathbf{E}(t)$ to the dipole matrix e
 
 The time-dependent charge current is obtained in an analogous fashion. One finds two contributions $J_\mu(t) = J_{\mu}^\mathrm{grad}(t) + J_{\mu}^\mathrm{dip}(t)$, where
 
-$$    J_{\mu}^\mathrm{grad}(t) = \frac{q}{N}\sum_{\mathbf{k}} \sum_{j j^\prime} \left(\partial_\mu H^{\mathrm{DG}}_{jj^\prime}(\mathbf{k},t)\right) \rho^\mathrm{DG}_{j^\prime j}(\mathbf{k},t) $$
+$$    J_{\mu}^\mathrm{grad}(t) = \frac{q}{N}\sum_{\mathbf{k}} \sum_{j j^\prime} \left(\partial_\mu H_{jj^\prime}^{\mathrm{DG}}(\mathbf{k},t)\right) \rho^\mathrm{DG}_{j^\prime j}(\mathbf{k},t) $$
 
 is the current associated to the momentum derivative of the Hamiltonian, while
 

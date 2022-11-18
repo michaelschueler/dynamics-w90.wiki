@@ -1,3 +1,9 @@
+---
+title: "Title"
+author: "Me"
+header-includes:
+   - \usepackage{amsmath}
+---
 
 ## Wannier functions ##
 

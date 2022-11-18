@@ -91,8 +91,8 @@ $$L_{\alpha}^\mu(\mathbf{k}) = i \epsilon_{\mu \nu \gamma} \langle \partial_\nu 
 Inserting a complete set of Bloch states, the OAM can be recasted in terms of the Berry connections as
 
 $$ L_{\alpha}^\mu(\mathbf{k})= -i \epsilon_{\mu \nu \nu^\prime} \sum_{\alpha^\prime\ne \alpha} 
-    \left(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k}) \right) A^{\nu}_{\alpha\alpha^\prime}(\mathbf{k}) A^{\nu^\prime}_{\alpha^\prime \alpha}(\mathbf{k}). $$
-    
+    \left(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k}) \right) A_{\alpha\alpha^\prime}^{\nu}(\mathbf{k}) A_{\alpha^\prime \alpha}^{\gamma}(\mathbf{k}). $$
+
 The OAM and the Berry curvature are thus very similar share the identical transformation properties under symmetry operations. In case there are only two (relevant) bands, the sum over $\alpha^\prime$ reduces to a single term, in which case one obtains the direct proportionality $L^\mu_\alpha(\mathbf{k}) = (\varepsilon_{\alpha}(\mathbf{k})  - \varepsilon_{\alpha^\prime}(\mathbf{k}) ) \Omega^\mu_\alpha(\mathbf{k})$.
 
 ## Slab construction ##

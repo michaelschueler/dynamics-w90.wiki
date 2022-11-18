@@ -131,10 +131,11 @@ where $\mathbf{U}$ denotes a rotation matrix that transforms the cartesian coord
 
 $$    \mathbf{U} = \left(\frac{\mathbf{a}_1}{|\mathbf{a}_1|} \quad \frac{\mathbf{a}_2}{|\mathbf{a}_2|} \quad \frac{\mathbf{c}}{|\mathbf{c}|}\right)^T .  $$
 
-Conceptionally the slab Hamiltonian is equivalent to a two-dimensional system with enlarged orbital space. By identifying $m = (j l)$ as a combined orbital index, the Fourier transform for the bulk Hamiltonian is completely equivalent if $\mathbf{k} = \mathbf{k}_\parallel$. In other words, we can understand the slab hopping matrix elements as effective (bulk) hoppings,
+Conceptionally the slab Hamiltonian is equivalent to a two-dimensional system with enlarged orbital space. By identifying $m = (j l)$ as a combined orbital index, the Fourier transform for the bulk Hamiltonian is completely equivalent if $\mathbf{k} = \mathbf{k}\_\parallel$. In other words, we can understand the slab hopping matrix elements as effective (bulk) hoppings,
+
 $$ \tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R}) \equiv  T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) ,  $$
  
-assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}_\parallel$. Similarly, we can identify effect bulk dipole matrix elements as
+assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}\_\parallel$. Similarly, we can identify effect bulk dipole matrix elements as
 
 $$ \tilde{\mathbf{D}}^\mathrm{bulk}\_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}\_{j j^\prime, l l^\prime}(\mathbf{R}\_\parallel) . $$
 

@@ -30,10 +30,10 @@ where $|u_{\mathbf{k}\alpha}\rangle$ denotes the cell-periodic part of the Bloch
 
 In Wannier representation the Berry connection is computed as 
 
-$$ A^{\mu}_{\alpha \alpha^\prime}(\mathbf{k}) = [\mathbf{C}^\dagger(\mathbf{k})\mathbf{D}^\mu(\mathbf{k})\mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}
-    + i[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})  ]_{\alpha\alpha^\prime} ,$$
+$$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = [\mathbf{C}^\dagger(\mathbf{k})\mathbf{D}^\mu(\mathbf{k})\mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}
+    + i[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})  ]_{\alpha\alpha^\prime} , $$
     
-where $\mu$ denote the cartesian directions and where we used compact matrix notation $[\mathbf{C}(\mathbf{k})]_{j\alpha} = C_{j\alpha}(\mathbf{k})$. Following Yates et al.~\cite{yates_spectral_2007}, the second term is calculated from perturbation theory. For non-degenerate bands one finds 
+where $\mu$ denote the cartesian directions and where we used compact matrix notation $[\mathbf{C}(\mathbf{k})]_{j\alpha} = C_{j\alpha}(\mathbf{k})$. Following [Yates et al.](yates_spectral_2007), the second term is calculated from perturbation theory. For non-degenerate bands one finds 
 
 $$ [\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime} = 
     \frac{[\mathbf{C}^\dagger(\mathbf{k}) \nabla_{\mathbf{k}} \mathbf{H}(\mathbf{k}) \mathbf{C}(\mathbf{k})]_{\alpha\alpha^\prime}}{\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})} .  $$
@@ -46,7 +46,7 @@ $$ H_{\alpha\alpha^\prime}(\mathbf{k},t) = \varepsilon_{\alpha}(\mathbf{k}) \del
 
 Here, the vector potential couples to the velocity matrix elements $\mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \langle \psi_{\mathbf{k}\alpha} | \hat{\mathbf{p}} | \psi_{\mathbf{k}\alpha^\prime}\rangle$. The velocity matrix elements can be expressed in terms of the Berry connections via
 
-$$ \mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \nabla_{\mathbf{k}}\varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
+$$ \mathbf{v}_{\alpha\alpha^\prime}(\mathbf{k}) = \nabla_{\mathbf{k}} \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime}  
     -i(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})) \mathbf{A}_{\alpha\alpha^\prime}(\mathbf{k}) . $$
 
 

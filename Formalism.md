@@ -51,17 +51,17 @@ $$ v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \partial_\mu \varepsilon_{\alpha}(\
 
 ## Berry-phase quantities ## 
 
-The Berry connection $A^{\mu}_{\alpha \alpha^\prime}(\vec{k})$ is fundamental to the Berry-phase quantities, in particular the modern theory of polarization and magnetiztion. In dynamics-w90 we derive other Berry-phase quantities directly from the Berry connection.
+The Berry connection $A^{\mu}_{\alpha \alpha^\prime}(\mathbf{k})$ is fundamental to the Berry-phase quantities, in particular the modern theory of polarization and magnetiztion. In dynamics-w90 we derive other Berry-phase quantities directly from the Berry connection.
 
 ### Berry curvature ###
 
 The Berry curvature for band $\alpha$ and direction $\mu$ is defined as 
 
-$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\gamma} \langle \partial_\nu u_{\vec{k}\alpha} | \partial_{\gamma} u_{\vec{k}\alpha} \rangle \ , $$
+$$\Omega^\mu_\alpha(\mathbf{k}) = i \epsilon_{\mu\nu\gamma} \langle \partial_\nu u_{\mathbf{k}\alpha} | \partial_{\gamma} u_{\mathbf{k}\alpha} \rangle \ , $$
 
-where $\epsilon_{\mu\nu\nu^\prime}$ denotes the Levi-Civita tensor (Einstein sum convention over cartesian indices implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
+where $\epsilon_{\mu\nu\gamma}$ denotes the Levi-Civita tensor (Einstein sum convention over cartesian indices implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
 
-$$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\gamma} \sum_{\alpha^\prime\ne\alpha} A_{\alpha\alpha^\prime}^{\nu}(\vec{k}) A_{\alpha^\prime \alpha}^{\gamma}(\vec{k}), $$
+$$\Omega^\mu_\alpha(\mathbf{k}) = i \epsilon_{\mu\nu\gamma} \sum_{\alpha^\prime\ne\alpha} A_{\alpha\alpha^\prime}^{\nu}(\mathbf{k}) A_{\alpha^\prime \alpha}^{\gamma}(\mathbf{k}), $$
 
 which is the expression implemented in dynamics-w90. 
 
@@ -71,17 +71,29 @@ From formal point of view all bands $\alpha^\prime$ are included in the above su
 
 The quantum metric, also known as Fubini-study metric, corresponds to the hermitian part of the quantum geometric tensor. For the cell-periodic Bloch state with band index $\alpha$, the quantum metric is defined as
 
-$$ g_{\alpha}^{\mu\nu}(\vec{k}) = \frac{1}{2}\langle \partial_\mu u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle
-    + \frac{1}{2}\langle \partial_\nu u_{\vec{k}\alpha} | \partial_\mu u_{\vec{k}\alpha} \rangle -  \langle\partial_\mu u_{\vec{k}\alpha} |  u_{\vec{k}\alpha} \rangle\langle u_{\vec{k}\alpha} | \partial_\nu u_{\vec{k}\alpha} \rangle . $$
+$$ g_{\alpha}^{\mu\nu}(\mathbf{k}) = \frac{1}{2}\langle \partial_\mu u_{\mathbf{k}\alpha} | \partial_\nu u_{\mathbf{k}\alpha} \rangle
+    + \frac{1}{2}\langle \partial_\nu u_{\mathbf{k}\alpha} | \partial_\mu u_{\mathbf{k}\alpha} \rangle -  \langle\partial_\mu u_{\mathbf{k}\alpha} |  u_{\mathbf{k}\alpha} \rangle\langle u_{\mathbf{k}\alpha} | \partial_\nu u_{\mathbf{k}\alpha} \rangle . $$
 
 Inserting a complete set of Bloch states and using the definition of the Berry connection we find the compact expression
 
-$$g_{\alpha}^{\mu\nu}(\vec{k}) = - \mathrm{Re}\sum_{\alpha^\prime \ne \alpha} A^\mu_{\alpha\alpha^\prime}(\vec{k}) 
-    A^\nu_{\alpha^\prime\alpha}(\vec{k}) . $$
+$$g_{\alpha}^{\mu\nu}(\mathbf{k}) = - \mathrm{Re}\sum_{\alpha^\prime \ne \alpha} A^\mu_{\alpha\alpha^\prime}(\mathbf{k}) 
+    A^\nu_{\alpha^\prime\alpha}(\mathbf{k}) . $$
 
 The quantum metric can be connected current noise [(Neupert 2013)](https://link.aps.org/doi/10.1103/PhysRevB.87.245103) or to the linear dichroism in photoabsorption
 [(Von Gersdorff 2021)](https://link.aps.org/doi/10.1103/PhysRevB.104.195133) via a Kubo formula. To obtain the definition of the quantum metric compatible with the Kubo formula, the sum over intermediate bands $\alpha^\prime$ needs to be restricted to unoccupied states (assuming the band $\alpha$ is occupied).
 
+### Orbital angular momentum  ###
+
+The modern theory of orbiral magnetization provides a Berry-phase interpretation of orbital angular momentum (OAM) of Bloch states and the associated magnetic moment [(Resta 2010)](https://doi.org/10.1088/0953-8984/22/12/123201). Starting from a wave-packet picture, [Chang and Niu](https://link.aps.org/doi/10.1103/PhysRevB.53.7010) showed that the OAM of the Bloch state $|u_{\mathbf{k}\alpha}\rangle$ can be obtained from
+
+$$L_{\alpha}^\mu(\mathbf{k}) = i \epsilon_{\mu \nu \gamma} \langle \partial_\nu u_{\mathbf{k}\alpha}| H(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k}) | \partial_{\gamma} u_{\mathbf{k}\alpha}\rangle . $$
+
+Inserting a complete set of Bloch states, the OAM can be recasted in terms of the Berry connections as
+
+$$ L_{\alpha}^\mu(\mathbf{k})= -i \epsilon_{\mu \nu \nu^\prime} \sum_{\alpha^\prime\ne \alpha} 
+    \left(\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k}) \right) A^{\nu}_{\alpha\alpha^\prime}(\mathbf{k}) A^{\nu^\prime}_{\alpha^\prime \alpha}(\mathbf{k}). $$
+    
+The OAM and the Berry curvature are thus very similar share the identical transformation properties under symmetry operations. In case there are only two (relevant) bands, the sum over $\alpha^\prime$ reduces to a single term, in which case one obtains the direct proportionality $L^\mu_\alpha(\mathbf{k}) = (\varepsilon_{\alpha}(\mathbf{k})  - \varepsilon_{\alpha^\prime}(\mathbf{k}) ) \Omega^\mu_\alpha(\mathbf{k})$.
 
 ## Slab construction ##
 

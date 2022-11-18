@@ -20,7 +20,7 @@ External electricmagnetic fields, described by the electric field $\mathbf{E}(t)
 
 $$ D^\mu_{jj^\prime}(\mathbf{k}) = \sum_{\mathbf{R}} e^{i \mathbf{k}\cdot\mathbf{R}} \langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle , $$
 
-where $\mu=x,y,z$ labels the cartesian directions. The matrix elements $\langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle $ are directly available from Wannier90.
+where $\mu=x,y,z$ labels the cartesian directions. The matrix elements $\langle j 0 | r_\mu | j^\prime \mathbf{R}\rangle$ are directly available from Wannier90.
 
 Apart from the orbital transitions governed by the dipole matrix elements, the motion of Wannier centeres as a function of $\mathbf{k}$ gives rise to another transition matrix element. Both effects are captured on equal footing by introducting the Berry connection
 

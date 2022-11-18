@@ -169,7 +169,7 @@ The charge current  is derived from the functional derivative $\hat{J}^\mu\_{\ma
 
 $$    J_\mu(t) = \frac{1}{N}\sum_{\mathbf{k}} \langle\hat{J}^\mu\_{\mathbf{k}} \rangle \equiv J^\mathrm{p}\_\mu(t) + J^\mathrm{dia}\_\mu(t) , $$
 
-known as the paramagnetic ($J^\mathrm{p}_\mu(t)$) and diamagnetic ($J^\mathrm{dia}_\mu(t)$) current. The individual currents are defined as
+known as the paramagnetic ($J_{\mu}^\mathrm{p}(t)$) and diamagnetic ($J_{\mu}^\mathrm{dia}(t)$) current. The individual currents are defined as
 
 $$    J^\mathrm{p}\_\mu(t) = \frac{q}{N}\sum_{\mathbf{k}}\sum_{\alpha\alpha^\prime} v^\mu_{\alpha\alpha^\prime}(\mathbf{k})\rho_{\alpha^\prime\alpha}(\mathbf{k},t) \quad , \quad J^\mathrm{dia}\_\mu(t) = -\frac{q^2}{N}\sum_{\mathbf{k}}\sum_{\alpha} \rho_{\alpha\alpha}(\mathbf{k},t) . $$
 
@@ -181,7 +181,7 @@ $$    H_{jj^\prime}^{\mathrm{DG}}(\mathbf{k},t) = H_{jj^\prime}(\mathbf{k} - q\m
 
 Due to the coupling of the electric field $\mathbf{E}(t)$ to the dipole matrix elements this Hamiltonian is known as the dipole gauge (DG). 
 
-The time-dependent charge current is obtained in an analogous fashion. One finds two contributions $J_\mu(t) = J^\mathrm{grad}_\mu(t) + J^\mathrm{dip}_\mu(t)$, where
+The time-dependent charge current is obtained in an analogous fashion. One finds two contributions $J_\mu(t) = J_{\mu}^\mathrm{grad}(t) + J_{\mu}^\mathrm{dip}(t)$, where
 
 $$    J_{\mu}^\mathrm{grad}(t) = \frac{q}{N}\sum_{\mathbf{k}} \sum_{j j^\prime} \left(\partial_\mu H^{\mathrm{DG}}_{jj^\prime}(\mathbf{k},t)\right) \rho^\mathrm{DG}_{j^\prime j}(\mathbf{k},t) $$
 

@@ -62,6 +62,7 @@ $$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\nu^\prime} \langle \partial_\n
 where $\epsilon_{\mu\nu\nu^\prime}$ denotes the Levi-Civita tensor (Einstein sum convention implied here). Inserting a complete set of bands we can recast the Berry curvature in terms the Berry connections:
 
 $$\Omega^\mu_\alpha(\vec{k}) = i \epsilon_{\mu\nu\nu^\prime} \sum_{\alpha^\prime\ne\alpha} A^{\nu}_{\alpha\alpha^\prime}(\vec{k}) A^{\nu^\prime}_{\alpha^\prime \alpha}(\vec{k}), $$
+
 which is the expression implemented in dynamics-w90. 
 
 

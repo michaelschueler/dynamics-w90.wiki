@@ -252,3 +252,14 @@ $$     F_{lm}^\mathrm{VG,DG}(p) = \int d \mathbf{r}\ Y_{lm}^{*}(\Omega_{\mathbf{
 If the exponential decay term $e^{\lambda z}$ does not change much over the extend of the orbital $\phi_j(\mathbf{r})$, one can employ the commonly used approximation of neglecting it in the scattering amplitude $F_{lm}^\mathrm{VG,DG}(p)$. In this case, the finite escape depth of the photoelectrons is entering only the matrix elements $M_{\alpha}^\mathrm{VG,DG}(\mathbf{k},E)$, where the contribution of each orbital is suppressed by the factor $e^{\lambda z_j}$ with $z_j$ denoting the $z$ coordinate of the Wannier center $\mathbf{r}_j$.
 
 In summary, the following options and approximations for the calculation of the photoemission matrix elements are available in dynamics-w90:
+
+| gauge | final states | escape depth                   |
+|-------|--------------|--------------------------------|
+| VG    | PW           | explictily in scatt. amplitude |
+| DG    | CW           | not in scatt. amplitude        |
+
+Taking the Wannier Hamiltonian as fixed input, the photoemission matrix element are determined by the Wannier orbitals $\phi_j(\vec{r})$. In dynamics-w90 we assume PWFs and represent the orbitals as by hyrodgen-like wave-functions:
+
+$$    \phi_j(\vec{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\vec{r}}) \ , $$
+where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\vec{r}})$ (we follow the conventions of \textsc{Wannier90}). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\vec{r}}) \rightarrow Y_{\ell m}(\Omega_{\vec{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
+

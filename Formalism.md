@@ -107,6 +107,38 @@ $$ A_{\alpha \alpha^\prime}^{\mu\gamma}(\mathbf{k}) = \sum_{j j^\prime} \sum_{\s
 
 ## Slab construction ##
 
+Having obtained the Wannier Hamiltonian for a bulk system, it is possible to construct a slab to study surface states. To this end the three-dimensional lattice vectors $\mathbf{R}$ are seperated into in-plane and out-of-plane compontents. In dynamics-w90 we assume the slab is constructed along the $\mathbf{c} = \mathbf{a}_1\times \mathbf{a}_2$ direction, where $\mathbf{a}_{1,2}$ are the in-plane lattice vectors. Thus, the lattice vectors can be separated into
+
+$$ \mathbf{R} = \mathbf{R}_\parallel + l \mathbf{c} = n_1 \mathbf{a}_1 + n_2 \mathbf{a}_2  + l \mathbf{c} . $$
+
+This decompositions ensures that each crystal plane labeled by $l$ is equivalent. The corresponding reciprocal space becomes two-dimensional: $\mathbf{k}\rightarrow \mathbf{k}_\parallel = x_1 \mathbf{b}_1 + x_2 \mathbf{b}_2$, with $\mathbf{b}_{1,2}$ denoting the two-dimensional reciprocal lattice vectors corresponding to $\mathbf{a}_{1,2}$.
+
+The Wannier Hamiltonian is obtained from modifying the Fourier transformation. Due to translational invariance of the bulk Hamiltonian, the hopping matrix elements obey
+
+$$ T^\mathrm{bulk}_{jj^\prime}(\mathbf{R})\equiv \langle j 0 | \hat{H} | j^\prime \mathbf{R}\rangle = \langle j 0 | \hat{H} | j^\prime \mathbf{R}_\parallel + (l^\prime - l)\mathbf{c}\rangle = \langle j 0 + l \mathbf{c} | \hat{H} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle \equiv T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) .  $$
+
+Keeping the layer indices $l, l^\prime$ explictly, the Fourier transform is then modified as
+
+ $$ H^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{k}_\parallel) = \sum_{\mathbf{R}_\parallel} e^{i \mathbf{k}_\parallel \cdot \mathbf{R}_\parallel} T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) .
+ $$
+
+The dipole matrix elements are treated in an analogous fashion. For the slab we construct
+
+  $$  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel)  &\equiv \langle j 0 + l \mathbf{c} | \mathbf{r} \mathbf{U} |j^\prime \mathbf{R}_\parallel + l^\prime\mathbf{c}\rangle= \langle j 0 |\mathbf{U} \mathbf{r} |j^\prime \mathbf{R}_\parallel + (l^\prime-l)\mathbf{c}\rangle + l \mathbf{U} \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \nonumber  \\ &= \mathbf{U}\left[\mathbf{D}^\mathrm{bulk}_{j j^\prime}(\mathbf{R}) + \mathbf{c}\delta_{l l^\prime}\delta_{j j^\prime}\delta_{\mathbf{R}_\parallel,0} \right] \ , $$
+
+where $\mathbf{U}$ denotes a rotation matrix that transforms the cartesian coordinates to the reference frame where new $z$ axis is equivalent to the out-of-plane direction $\mathbf{c}$. The explicit definition reads
+
+$$    \mathbf{U} = \left(\frac{\mathbf{a}_1}{|\mathbf{a}_1|} \quad \frac{\mathbf{a}_2}{|\mathbf{a}_2|} \quad \frac{\mathbf{c}}{|\mathbf{c}|}\right)^T .  $$
+
+Conceptionally the slab Hamiltonian is equivalent to a two-dimensional system with enlarged orbital space. By identifying $m = (j l)$ as a combined orbital index, the Fourier transform for the bulk Hamiltonian is completely equivalent if $\mathbf{k} = \mathbf{k}_\parallel$. In other words, we can understand the slab hopping matrix elements as effective (bulk) hoppings,
+$$ \tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R}) \equiv  T^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) ,  $$
+ 
+assuming that there no out-of-plane hoppings such that $\mathbf{R}=\mathbf{R}_\parallel$. Similarly, we can identify effect bulk dipole matrix elements as
+
+$$ \tilde{\mathbf{D}}^\mathrm{bulk}_{m m^\prime}(\mathbf{R}) \equiv  \mathbf{D}^\mathrm{slab}_{j j^\prime, l l^\prime}(\mathbf{R}_\parallel) . $$
+
+The advantage of this identification is that $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ can be treated as a regular Wannier Hamiltonian, enabling the same functionality for input and output. For instance, writing $\tilde{T}^\mathrm{bulk}_{m m^\prime}(\mathbf{R})$ in \textsc{Wannier90} format allows to directly use \textsc{postw90.x} to compute observables. Furthermore, the functions to compute Berry-phase quantities can be directly be employed.
+
 ## Time-dependent dynamics ##
 
 ## Photoemission ##

@@ -32,7 +32,7 @@ In Wannier representation the Berry connection is computed as
 
 $$ A_{\alpha \alpha^\prime}^{\mu}(\mathbf{k}) = \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k}) \left[ D^\mu_{j j^\prime}(\mathbf{k}) + i \partial_\mu \right] C_{j^\prime \alpha^\prime}(\mathbf{k}). $$
     
-The second term describes the gauge-dependent derivative of the eigenvectors. Following [Yates et al.](yates_spectral_2007), the derivative is calculated from perturbation theory. For non-degenerate bands one finds 
+The second term describes the gauge-dependent derivative of the eigenvectors. Following [Yates et al.](yates_spectral_2007), the derivative is calculated from perturbation theory. For non-degenerate bands $\alpha\ne\alpha^\prime$ one finds 
 
 $$ \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k})\partial_\mu  C_{j^\prime \alpha^\prime}(\mathbf{k}) = \frac{1}{\varepsilon_{\alpha^\prime}(\mathbf{k}) - \varepsilon_{\alpha}(\mathbf{k})} \sum_{j j^\prime} C_{j\alpha}^{*}(\mathbf{k}) [\partial_\mu H_{j j^\prime}(\mathbf{k})] C_{j^\prime \alpha^\prime}(\mathbf{k}) . $$
 
@@ -40,7 +40,7 @@ The expression for the degenerate case is analogous.
 
 The Berry connection directly define the light-matter coupling in the minimal coupling scheme. In a (finite) band basis spanned by the Wannier functions, the time-dependent Hamiltonian becomes
 
-$$ H_{\alpha\alpha^\prime}(\mathbf{k},t) = \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime} - \frac{q}{m} \mathbf{A}(t)\cdot {\bf v}_{\alpha\alpha^\prime}(\mathbf{k}) + \frac{q^2\mathbf{A}(t)^2}{2m}\delta_{\alpha\alpha^\prime} \ . $$
+$$ H_{\alpha\alpha^\prime}(\mathbf{k},t) = \varepsilon_{\alpha}(\mathbf{k}) \delta_{\alpha\alpha^\prime} - \frac{q}{m} \mathbf{A}(t)\cdot {\bf v}\_{\alpha\alpha^\prime}(\mathbf{k}) + \frac{q^2\mathbf{A}(t)^2}{2m}\delta\_{\alpha\alpha^\prime} \ . $$
 
 Here, the vector potential couples to the velocity matrix elements $v^\mu_{\alpha\alpha^\prime}(\mathbf{k}) = \langle \psi_{\mathbf{k}\alpha} | p_\mu | \psi_{\mathbf{k}\alpha^\prime}\rangle$ with $p_\mu$ denoting the momentum operator.
 The velocity matrix elements can be expressed in terms of the Berry connections via
@@ -229,6 +229,8 @@ $$    M_\alpha^\mathrm{DG}(\mathbf{k},E) = \sum_{j} C_{j\alpha}(\mathbf{k}) \int
 
 for the dipole gauge. 
 
+### Approximation schemes ###
+
 So far we have not used any approximation (if the Wannier representation is accurate). As the first simplification we ignore the second term in the matrix elements in dipole gauge, corresponding to the atom-centered approximation (ACA). Note the existence of this term has been overlooked in most of the literature until the modern theory of polarization provided the complete picture of dipole moments in solids. Nevertheless, the ACA is a good approximation in many systems, in particular in the typical case where the ARPES signal at specific momenta can be associated to a single atomic site within the unit cell.  
 
 The second major approximation concerns the final states. In dynamics-w90 we approximate them either by damped plane waves (PWs) or as Coulomb waves (CWs) scattered from each atom separately:
@@ -264,14 +266,66 @@ $$    \phi_j(\mathbf{r}) = R_{n_j \ell_j}(Z_j; r) X_{\ell_j m_j}(\Omega_{\mathbf
 
 where $R_{n\ell}(Z;r)$ denotes the hydrogenic radial function with charge $Z$ and principal quantum number $n$. The angular dependency is typically given by real spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}})$ (we follow the conventions of Wannier90). The option of using the complex spherical harmonics $X_{\ell m}(\Omega_{\mathbf{r}}) \rightarrow Y_{\ell m}(\Omega_{\mathbf{r}})$ is also available, which is useful in case the Wannier Hamiltonian has been constructed in the complex orbital basis. 
 
+In practice, the parameters $(n_j,Z_j)$ can be regarded as fitting parameters that determine the radial cross sections. 
+
 ### Numerical details ###
 
-For further simplifications we assume PWFs, allowing us to factorize the Wannier functions into radial and angular part: 
+The explit form of the Wannier functions assumed here allows to compute the scattering amplitude efficiently using the Clebsch-Gordan algebra. In what follows we will present the expansions in complex spherical harmonics for brevity. The real basis is obtained by
 
-$$    \phi_j(\vec{r}) = R_j(r) X_{\ell_j m_j}(\Omega_{\vec{r}}) = R_j(r) \sum_{q=-m_j,m_j} A_{m_j q}Y_{\ell_j q}(\Omega_{\vec{r}}) $$
+$$    X_{\ell_j m_j}(\Omega_{\mathbf{r}}) = \sum_{q=-m_j,m_j} A_{m_j q}Y_{\ell q}(\Omega_{\mathbf{r}})  , $$
 
-Here, $A_{m_j q}$ are the coefficients transforming real to complex spherical harmonics. We can use the angular-momentum algebra to explictly evaluate the angular integrals. To this end insert the expansion
+where $A_{m q}$ are the coefficients transforming real to complex spherical harmonics. Assuming an expression $C_m$ has been computed in the complex basis (with respect to the Wannier orbitals) can be transformed to the real basis by 
 
-$$    e^{\lambda z} R_j(r) Y_{\ell_j q}(\Omega_{\vec{r}})  = \sum_{k\ge 0} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\vec{r}}) $$$
+$$ R_m = \sum_{q=-m,m} A_{m q} C_q .  $$
 
-into the definition of the scattering amplitude. The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by high-order Lebedev quadrature. As the next step we apply the light-matter coupling operator $\hat{\vec{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$.
+If the escape depth is explictly included in the scattering amplitude, we proceed by expanding
+
+$$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum^{k_\mathrm{max}}_{k=0} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) , $$
+
+which is exact in the limit $k_\mathrm{max} \rightarrow \infty$. In practice, this expansion is controlled by choosing $k_\mathrm{max}$ large enough, and by the contraint $\lambda < Z_j$ (which is typically fulfilled). The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by Lebedev quadrature.
+
+In case the escape depth is not taken into account in the scattering amplitude, we can identify 
+$$    B^{(j)}_{k}(\lambda,r)  = R_{n_j\ell}(Z_j;r) \delta_{k,\ell_j} . $$
+
+As the next step we apply the light-matter coupling operator $\hat{\mathbf{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$. In the velocity gauge we express the action of the momentum operator $\hat{p}_\mu$ (cartesian direction $\mu=x,y,z$) as follows:
+
+$$    \hat{p}_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} P^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) . $$
+
+For brevity we drop the orbital superscript $(j)$ in what follows. Using the Clebsch-Gordan algebra, we can evaluate the coefficients:
+
+$$    P^\mu_{np,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^p\left[\partial_r B_k(\lambda,r) + \left(\frac{k(k+1) - n(n+1)}{2} + 1\right)\frac{B_k(\lambda,r)}{r}\right]C_\mu(np,kq) . $$
+
+The angular coefficients $C_\mu(np,kq)$ are the given in terms of the Gaunt coefficients:
+
+$$    C_\mu(np,kq) = \sum_{s=-1}^{1} e^\mu_{s}\begin{bmatrix}
+        n & 1 & k \\ 
+        -p & s & q
+    \end{bmatrix}  . $$
+
+The vectors $\mathbf{e}_s$ (with components $e^\mu_{s}$) are defined as follows: $\mathbf{e}_{-1} = (1,i,0) / \sqrt{2}$, 
+$\mathbf{e}_{+1} = (-1,i,0) / \sqrt{2}$, $\mathbf{e}_0 = (0,0,1)$.
+
+The action of the dipole operator $\hat{r}_\mu$ can be expressed in an analogous fashion. One finds
+
+$$    \hat{r}_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} D^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) , $$
+
+where 
+
+$$    D^\mu_{np,kq}(\lambda,r) = \sqrt{\frac{4\pi}{3}} r B_k(\lambda,r) C_\mu(np,kq) . $$
+
+
+In summary, the scattering amplitude of the form
+
+ $$   F_{lm}(p) = \int d\mathbf{r}\ Y^*_{lm}(\Omega_{\mathbf{r}}) \xi_l(p r) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}} R_{n\ell}(Z;r) Y_{\ell q}(\Omega_{\mathbf{r}}) $$
+
+is computed as the sum
+
+$$    F_{lm}(p) = \sum_{\mu} e_\mu \sum^{k_\mathrm{max}}_{k=0} \sum_{n=k-1,k+1} \sum_{p=-n}^{n} \delta_{ln}\delta_{mp} \int^\infty_0 dr \ r^2 O^\mu_{np,kq}(\lambda,r)\xi_l(pr) , $$
+
+where $O$ stands for $P$ (VG) or $D$ (DG).  
+
+In dynamics-w90 the integrals
+
+$$    I^\mu_{np,kq}(p) = \int^\infty_0 dr \ r^2 O^\mu_{np,kq}(\lambda,r)\xi_n(pr)  $$
+
+are precomputed over a grid of equidistant points $p_i$, $i=1,\dots, N_E$ corresponding the range of final state energies $E$. The scattering amplitude and thus the photoemission matrix element at a specific value of the momentum $p$ is then computed from cubic interpolation of the integrals $I^\mu_{np,kq}(p_i)$.

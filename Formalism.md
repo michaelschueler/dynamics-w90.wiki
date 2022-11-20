@@ -294,7 +294,7 @@ $$    \hat{p}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1}
 
 For brevity we drop the orbital superscript $(j)$ in what follows. Using the Clebsch-Gordan algebra, we can evaluate the coefficients:
 
-$$    P^\mu_{na,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^p\left[\partial_r B_k(\lambda,r) + \left(\frac{k(k+1) - n(n+1)}{2} + 1\right)\frac{B_k(\lambda,r)}{r}\right]C_\mu(na,kq) . $$
+$$    P^\mu_{na,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^a\left[\partial_r B_k(\lambda,r) + \left(\frac{k(k+1) - n(n+1)}{2} + 1\right)\frac{B_k(\lambda,r)}{r}\right]C_\mu(na,kq) . $$
 
 The angular coefficients $C_\mu(na,kq)$ are the given in terms of the Gaunt coefficients:
 

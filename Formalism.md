@@ -280,16 +280,16 @@ $$ R_m = \sum_{q=-m,m} A_{m q} C_q .  $$
 
 If the escape depth is explictly included in the scattering amplitude, we proceed by expanding
 
-$$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum^{k_\mathrm{max}}_{k=0} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) , $$
+$$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum_{k=0}^{k_\mathrm{max}} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) , $$
 
 which is exact in the limit $k_\mathrm{max} \rightarrow \infty$. In practice, this expansion is controlled by choosing $k_\mathrm{max}$ large enough, and by the contraint $\lambda < Z_j$ (which is typically fulfilled). The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by Lebedev quadrature.
 
 In case the escape depth is not taken into account in the scattering amplitude, we can identify 
 $$    B^{(j)}_{k}(\lambda,r)  = R_{n_j\ell}(Z_j;r) \delta_{k,\ell_j} . $$
 
-As the next step we apply the light-matter coupling operator $\hat{\mathbf{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$. In the velocity gauge we express the action of the momentum operator $\hat{p}_\mu$ (cartesian direction $\mu=x,y,z$) as follows:
+As the next step we apply the light-matter coupling operator $\hat{\mathbf{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$. In the velocity gauge we express the action of the momentum operator $\hat{p}\_\mu$ (cartesian direction $\mu=x,y,z$) as follows:
 
-$$    \hat{p}_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} P^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) . $$
+$$    \hat{p}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} P^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) . $$
 
 For brevity we drop the orbital superscript $(j)$ in what follows. Using the Clebsch-Gordan algebra, we can evaluate the coefficients:
 
@@ -297,17 +297,17 @@ $$    P^\mu_{np,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^p\left[\partial_r 
 
 The angular coefficients $C_\mu(np,kq)$ are the given in terms of the Gaunt coefficients:
 
-$$    C_\mu(np,kq) = \sum_{s=-1}^{1} e^\mu_{s}\begin{bmatrix}
+$$    C_\mu(np,kq) = \sum_{s=-1}^{1} u^\mu_{s}\begin{bmatrix}
         n & 1 & k \\ 
         -p & s & q
     \end{bmatrix}  . $$
 
-The vectors $\mathbf{e}_s$ (with components $e^\mu_{s}$) are defined as follows: $\mathbf{e}_{-1} = (1,i,0) / \sqrt{2}$, 
-$\mathbf{e}_{+1} = (-1,i,0) / \sqrt{2}$, $\mathbf{e}_0 = (0,0,1)$.
+The vectors $\mathbf{u}\_s$ (with components $u^\mu_{s}$) are defined as follows: $\mathbf{u}\_{-1} = (1,i,0) / \sqrt{2}$, 
+$\mathbf{u}\_{+1} = (-1,i,0) / \sqrt{2}$, $\mathbf{u}\_0 = (0,0,1)$.
 
-The action of the dipole operator $\hat{r}_\mu$ can be expressed in an analogous fashion. One finds
+The action of the dipole operator $\hat{r}\_\mu$ can be expressed in an analogous fashion. One finds
 
-$$    \hat{r}_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} D^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) , $$
+$$    \hat{r}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} D^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) , $$
 
 where 
 

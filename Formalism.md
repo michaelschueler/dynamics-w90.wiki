@@ -285,7 +285,8 @@ $$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum
 which is exact in the limit $k_\mathrm{max} \rightarrow \infty$. In practice, this expansion is controlled by choosing $k_\mathrm{max}$ large enough, and by the contraint $\lambda < Z_j$ (which is typically fulfilled). The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by Lebedev quadrature.
 
 In case the escape depth is not taken into account in the scattering amplitude, we can identify 
-$$    B^{(j)}_{k}(\lambda,r)  = R_{n_j\ell}(Z_j;r) \delta_{k,\ell_j} . $$
+
+$$    B_{k}^{(j)}(\lambda,r)  = R_{n_j\ell}(Z_j;r) \delta_{k,\ell_j} . $$
 
 As the next step we apply the light-matter coupling operator $\hat{\mathbf{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$. In the velocity gauge we express the action of the momentum operator $\hat{p}\_\mu$ (cartesian direction $\mu=x,y,z$) as follows:
 
@@ -316,7 +317,7 @@ $$    D^\mu_{np,kq}(\lambda,r) = \sqrt{\frac{4\pi}{3}} r B_k(\lambda,r) C_\mu(np
 
 In summary, the scattering amplitude of the form
 
- $$   F_{lm}(p) = \int d\mathbf{r}\ Y^*_{lm}(\Omega_{\mathbf{r}}) \xi_l(p r) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}} R_{n\ell}(Z;r) Y_{\ell q}(\Omega_{\mathbf{r}}) $$
+ $$   F_{lm}(p) = \int d\mathbf{r}\ Y_{lm}^{*}(\Omega_{\mathbf{r}}) \xi_l(p r) e^{\lambda z} \mathbf{e}\cdot \hat{\mathbf{O}} R_{n\ell}(Z;r) Y_{\ell q}(\Omega_{\mathbf{r}}) $$
 
 is computed as the sum
 

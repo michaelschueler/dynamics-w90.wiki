@@ -280,7 +280,7 @@ $$ R_m = \sum_{q=-m,m} A_{m q} C_q .  $$
 
 If the escape depth is explictly included in the scattering amplitude, we proceed by expanding
 
-$$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum_{k=0}^{k_\mathrm{max}} B^{(j)}_{k}(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) , $$
+$$    e^{\lambda z} R_{n_j\ell}(Z_j;r) Y_{\ell_j q}(\Omega_{\mathbf{r}})  = \sum_{k=0}^{k_\mathrm{max}} B_{k}^{(j)}(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) , $$
 
 which is exact in the limit $k_\mathrm{max} \rightarrow \infty$. In practice, this expansion is controlled by choosing $k_\mathrm{max}$ large enough, and by the contraint $\lambda < Z_j$ (which is typically fulfilled). The new radial functions $B^{(j)}_{k}(\lambda,r)$ are computed numerically by Lebedev quadrature.
 
@@ -290,17 +290,17 @@ $$    B_{k}^{(j)}(\lambda,r)  = R_{n_j\ell}(Z_j;r) \delta_{k,\ell_j} . $$
 
 As the next step we apply the light-matter coupling operator $\hat{\mathbf{O}}$. Due to the selection rules, the angular momentum can only change by $\pm 1$. In the velocity gauge we express the action of the momentum operator $\hat{p}\_\mu$ (cartesian direction $\mu=x,y,z$) as follows:
 
-$$    \hat{p}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} P^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) . $$
+$$    \hat{p}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} P^\mu_{na,kq}(\lambda,r) Y_{na}(\Omega_{\mathbf{r}}) . $$
 
 For brevity we drop the orbital superscript $(j)$ in what follows. Using the Clebsch-Gordan algebra, we can evaluate the coefficients:
 
-$$    P^\mu_{np,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^p\left[\partial_r B_k(\lambda,r) + \left(\frac{k(k+1) - n(n+1)}{2} + 1\right)\frac{B_k(\lambda,r)}{r}\right]C_\mu(np,kq) . $$
+$$    P^\mu_{na,kq}(\lambda,r) = -i \sqrt{\frac{4\pi}{3}}(-1)^p\left[\partial_r B_k(\lambda,r) + \left(\frac{k(k+1) - n(n+1)}{2} + 1\right)\frac{B_k(\lambda,r)}{r}\right]C_\mu(na,kq) . $$
 
-The angular coefficients $C_\mu(np,kq)$ are the given in terms of the Gaunt coefficients:
+The angular coefficients $C_\mu(na,kq)$ are the given in terms of the Gaunt coefficients:
 
-$$    C_\mu(np,kq) = \sum_{s=-1}^{1} u^\mu_{s}\begin{bmatrix}
+$$    C_\mu(na,kq) = \sum_{s=-1}^{1} u^\mu_{s}\begin{bmatrix}
         n & 1 & k \\ 
-        -p & s & q
+        -a & s & q
     \end{bmatrix}  . $$
 
 The vectors $\mathbf{u}\_s$ (with components $u^\mu_{s}$) are defined as follows: $\mathbf{u}\_{-1} = (1,i,0) / \sqrt{2}$, 
@@ -308,11 +308,11 @@ $\mathbf{u}\_{+1} = (-1,i,0) / \sqrt{2}$, $\mathbf{u}\_0 = (0,0,1)$.
 
 The action of the dipole operator $\hat{r}\_\mu$ can be expressed in an analogous fashion. One finds
 
-$$    \hat{r}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{p=-n}^{n} D^\mu_{np,kq}(\lambda,r) Y_{np}(\Omega_{\mathbf{r}}) , $$
+$$    \hat{r}\_\mu B_k(\lambda,r) Y_{kq}(\Omega_{\mathbf{r}}) = \sum_{n=k-1,k+1} \sum_{a=-n}^{n} D^\mu_{na,kq}(\lambda,r) Y_{na}(\Omega_{\mathbf{r}}) , $$
 
 where 
 
-$$    D^\mu_{np,kq}(\lambda,r) = \sqrt{\frac{4\pi}{3}} r B_k(\lambda,r) C_\mu(np,kq) . $$
+$$    D^\mu_{na,kq}(\lambda,r) = \sqrt{\frac{4\pi}{3}} r B_k(\lambda,r) C_\mu(na,kq) . $$
 
 
 In summary, the scattering amplitude of the form
@@ -321,12 +321,12 @@ In summary, the scattering amplitude of the form
 
 is computed as the sum
 
-$$    F_{lm}(p) = \sum_{\mu} e_\mu \sum^{k_\mathrm{max}}_{k=0} \sum_{n=k-1,k+1} \sum_{p=-n}^{n} \delta_{ln}\delta_{mp} \int^\infty_0 dr \ r^2 O^\mu_{np,kq}(\lambda,r)\xi_l(pr) , $$
+$$    F_{lm}(p) = \sum_{\mu} e_\mu \sum_{k=0}^{k_\mathrm{max}}\sum_{n=k-1,k+1}\delta_{ln}\int^\infty_0 dr \ r^2 O^\mu_{nm,kq}(\lambda,r)\xi_l(pr) , $$
 
 where $O$ stands for $P$ (VG) or $D$ (DG).  
 
 In dynamics-w90 the integrals
 
-$$    I^\mu_{np,kq}(p) = \int^\infty_0 dr \ r^2 O^\mu_{np,kq}(\lambda,r)\xi_n(pr)  $$
+$$    I^\mu_{nm,kq}(p) = \int^\infty_0 dr \ r^2 O^\mu_{nm,kq}(\lambda,r)\xi_n(pr)  $$
 
-are precomputed over a grid of equidistant points $p_i$, $i=1,\dots, N_E$ corresponding the range of final state energies $E$. The scattering amplitude and thus the photoemission matrix element at a specific value of the momentum $p$ is then computed from cubic interpolation of the integrals $I^\mu_{np,kq}(p_i)$.
+are precomputed over a grid of equidistant points $p_i$, $i=1,\dots, N_E$ corresponding the range of final state energies $E$. The scattering amplitude and thus the photoemission matrix element at a specific value of the momentum $p$ is then computed from cubic interpolation of the integrals $I^\mu_{nm,kq}(p_i)$.

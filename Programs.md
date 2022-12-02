@@ -69,8 +69,8 @@ chemical potential will be recalculated to match the given filling.
 * `Beta`: inverse temperature (a.u.)
 * `file_ham`: File with the Wannier Hamiltonian. This is the `_tb.dat` file obtained from Wannier90,
            or an hdf5 file procuded by [wann_prune](#wann_prune) or [wann_soc](#wann_soc).
-* `gauge`: Velocity gauge (`gauge=0`), dipole gauge (`gauge=1`), empirical velocity gauge (`gauge=3`), 
-Peierls substitution (`gauge=4`)
+* `lm_gauge`: Velocity gauge (`lm_gauge=0`), dipole gauge (`lm_gauge=1`), empirical velocity gauge (`lm_gauge=2`), 
+Peierls substitution (`lm_gauge=3`)
 * `Output_Occ_KPTS`: If `.true.`, the momentum-dependent band occupation will be written to file.
                   This can produce large output file size; hdf5 support is recommended.
 

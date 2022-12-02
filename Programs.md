@@ -85,7 +85,7 @@ The time and field strength is expected in atomic units.
 
 #### OUTPUT ####
 * `spin_current`: Triggers the calculation of spin currents for systems with SOC. The Hamiltonian
-                  supports \(n_b = 2 n_\mathrm{orb}\) bands, where \(n_\mathrm{orb}\) is the
+                  supports $n_b = 2 n_\mathrm{orb}$ bands, where $n_\mathrm{orb}$ is the
                   number of Wannier functions without spin. 
 * `Output_Occ_KPTS`: If `.true.`, the momentum-dependent band occupation will be written to file.
                      This can produce large output file size; hdf5 support is recommended.

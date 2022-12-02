@@ -60,7 +60,7 @@ no output will be produced.
 ### Input variables ###
 Input variables are read from `input_file` in Fortran name list format. The following
 name list tags and variables are read:
-#### SYSPARAMS ####
+#### HAMILTONIAN ####
 * `MuChem`: the chemical potential (a.u.)
 * `FixMuChem`: if `.true.`, the input chemical potential will be used. Otherwise the 
 chemical potential will be recalculated to match the given filling.
@@ -71,9 +71,6 @@ chemical potential will be recalculated to match the given filling.
            or an hdf5 file procuded by [wann_prune](#wann_prune) or [wann_soc](#wann_soc).
 * `lm_gauge`: Velocity gauge (`lm_gauge=0`), dipole gauge (`lm_gauge=1`), empirical velocity gauge (`lm_gauge=2`), 
 Peierls substitution (`lm_gauge=3`)
-* `Output_Occ_KPTS`: If `.true.`, the momentum-dependent band occupation will be written to file.
-                  This can produce large output file size; hdf5 support is recommended.
-
 #### TIMEPARAMS ####
 * `Nt`: The number of time steps.
 * `Tmax`: The propagation time (a.u.)
@@ -85,6 +82,14 @@ Peierls substitution (`lm_gauge=3`)
 * `file_field`: Data file with three-dimensional electric field. The following format is expected: 
 time (1st column), Ex (2nd column), Ey (3rd column), Ez (4th column). 
 The time and field strength is expected in atomic units.
+
+!! #### OUTPUT ####
+!! * `spin_current`: Triggers the calculation of spin currents for systems with SOC. The Hamiltonian
+!!                   supports \(n_b = 2 n_\mathrm{orb}\) bands, where \(n_\mathrm{orb}\) is the
+!!                   number of Wannier functions without spin. 
+!! * `Output_Occ_KPTS`: If `.true.`, the momentum-dependent band occupation will be written to file.
+!!                      This can produce large output file size; hdf5 support is recommended.
+!!
 
 #### KPOINTS ####
 Specification of the k-points, which can be along a path, a Monkhorst-Pack grid, or a user-supplied. 
